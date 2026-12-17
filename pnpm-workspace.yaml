@@ -1,0 +1,15 @@
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+engineStrict: true
+minimumReleaseAge: 1440
+overrides:
+  semver@6: ^6.3.2
+  semver@7: ^7.8.6
+  cross-spawn: ^7.1.1
+  minimatch@10: ^11.0.8
+  zod: ^4.6.7
+  sharp: ^0.35.6
+  brace-expansion@1: ^1.1.21
+  brace-expansion@5: ^5.0.12
+  source-map-js: ^1.2.2

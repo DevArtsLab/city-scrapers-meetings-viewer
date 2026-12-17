@@ -27,20 +27,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
       - name: Start the app
         run: |
-          nohup npm run start -- -p 3000 > /tmp/next-server.log 2>&1 &
+          nohup pnpm exec next start -p 3000 > /tmp/next-server.log 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:3000/docs > /dev/null && break
             sleep 2
@@ -50,14 +52,14 @@ jobs:
       - name: axe-core accessibility (blocking)
         run: |
           for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
-            npx -y @axe-core/cli@4.13.0 --exit "http://localhost:3000${route}"
+            pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$(command -v chromedriver)" --exit "http://localhost:3000${route}"
           done
 
       - name: Lighthouse CI (warning only, median of 3)
         id: lighthouse
         continue-on-error: true
         run: |
-          npx -y @lhci/cli@0.15.1 collect \
+          pnpm dlx @lhci/cli@0.15.1 collect \
             --url=http://localhost:3000/docs \
             --numberOfRuns=3 \
             --settings.chromeFlags="--no-sandbox"

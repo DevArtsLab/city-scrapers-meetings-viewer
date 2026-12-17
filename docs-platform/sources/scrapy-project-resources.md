@@ -21,7 +21,7 @@ Scraper building guide
 [https://docs.google.com/document/d/1KzNyd39IrUg0zkgp8\_Z-tVxCxicBU7pnxiX6fGeeIVk/edit?tab=t.0\#heading=h.k4y89kex3au5](https://docs.google.com/document/d/1KzNyd39IrUg0zkgp8_Z-tVxCxicBU7pnxiX6fGeeIVk/edit?tab=t.0#heading=h.k4y89kex3au5)
 
 Scraper setup guide:  
-[https://cityscrapers.org/docs/development/\#event-schema](https://cityscrapers.org/docs/development/#event-schema)
+[https://city-scrapers.org/docs/development/\#meeting-items](https://city-scrapers.org/docs/development/#meeting-items)
 
 **Some Spider examples**
 
@@ -31,7 +31,7 @@ Scraper setup guide:
 
 2. Spider that is done with a combination of GET and POST requests
 
-- [https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city\_scrapers/spiders/fortx\_Fort\_Worth\_City\_Council.py](https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city_scrapers/spiders/fortx_Fort_Worth_City_Council.py)
+- [https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city\_scrapers/spiders/fortx\_fort\_worth.py](https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city_scrapers/spiders/fortx_fort_worth.py)
 
 3. Spider that is done with only CSS selectors
 
@@ -41,7 +41,7 @@ Scraper setup guide:
 
 - [https://github.com/City-Bureau/city-scrapers-losca/blob/main/city\_scrapers/spiders/losca\_Public\_Works.py](https://github.com/City-Bureau/city-scrapers-losca/blob/main/city_scrapers/spiders/losca_Public_Works.py)
 
-5. Spider that is done with ‘legister’ (package used for scrapping off of websites that make use [ASP.NET](http://ASP.NET) framework). [Documentation](https://cityscrapers.org/docs/development/#legistar)
+5. Spider that is done with ‘legister’ (package used for scrapping off of websites that make use [ASP.NET](http://ASP.NET) framework). [Documentation](https://city-scrapers.org/docs/development/#legistar)
 
 - [https://github.com/City-Bureau/city-scrapers-losca/blob/main/city\_scrapers/spiders/losca\_Metro\_Transit.py](https://github.com/City-Bureau/city-scrapers-losca/blob/main/city_scrapers/spiders/losca_Metro_Transit.py)
 

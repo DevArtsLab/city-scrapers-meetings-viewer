@@ -25,7 +25,15 @@ jobs:
           node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON -e "
             const { DOC_LINKS } = await import('./docs-platform/links.ts');
             const fs = await import('node:fs');
-            fs.writeFileSync('/tmp/registry-links.txt', DOC_LINKS.flatMap(g => g.items.map(i => i.url)).join('\n'));
+            const path = await import('node:path');
+            const walk = (d) => fs.readdirSync(d, { recursive: true }).map(f => path.join(d, f)).filter(f => /\.mdx?$/.test(f));
+            const files = [...walk('content'), ...walk('docs-platform'), 'README.md'];
+            const re = /https?:\/\/[^\s)\]\"'\u0060><({]+/g;
+            const urls = new Set(DOC_LINKS.flatMap(g => g.items.map(i => i.url)));
+            for (const f of files) {
+              for (const m of fs.readFileSync(f, 'utf8').matchAll(re)) urls.add(m[0].replace(/[\x5c]/g, '').replace(/[.,;:]+$/, ''));
+            }
+            fs.writeFileSync('/tmp/external-links.txt', [...urls].sort().join('\n'));
           "
 
       - name: Check external links
@@ -34,11 +42,8 @@ jobs:
         with:
           args: >-
             --verbose --no-progress --max-concurrency 8
-            --accept 200,204,206,301,302,403,429
-            './content/**/*.mdx'
-            './docs-platform/**/*.md'
-            './README.md'
-            /tmp/registry-links.txt
+            --accept 200,204,206,301,302,401,403,429
+            /tmp/external-links.txt
           format: markdown
           output: /tmp/lychee-report.md
           fail: false

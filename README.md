@@ -17,15 +17,15 @@ share one UI: local mode reads scraper output from disk; production mode
 ## Requirements
 
 - Node.js >=20.11.0 (`.nvmrc` pins 24)
-- npm
+- pnpm 12 (`packageManager` pins 12.29.0; corepack auto-resolves)
 
 ## Setup
 
 ```sh
 git clone <repo-url> meetings-viewer
 cd meetings-viewer
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 The dev server runs at http://localhost:3000 - `/` is the landing page,
