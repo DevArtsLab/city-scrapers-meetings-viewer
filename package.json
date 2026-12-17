@@ -38,7 +38,7 @@
     "fumadocs-core": "^16.15.1",
     "fumadocs-mdx": "^15.3.1",
     "fumadocs-ui": "^16.15.1",
-    "next": "^16.5.3",
+    "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.2.4"
   },
@@ -48,7 +48,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.5.3",
+    "eslint-config-next": "16.5.2",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",

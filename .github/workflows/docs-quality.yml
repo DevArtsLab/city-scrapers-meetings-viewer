@@ -42,7 +42,7 @@ jobs:
 
       - name: Start the app
         run: |
-          nohup pnpm run start -- -p 3000 > /tmp/next-server.log 2>&1 &
+          nohup pnpm exec next start -p 3000 > /tmp/next-server.log 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:3000/docs > /dev/null && break
             sleep 2
@@ -52,7 +52,7 @@ jobs:
       - name: axe-core accessibility (blocking)
         run: |
           for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
-            pnpm dlx @axe-core/cli@4.13.0 --exit "http://localhost:3000${route}"
+            pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$(command -v chromedriver)" --exit "http://localhost:3000${route}"
           done
 
       - name: Lighthouse CI (warning only, median of 3)
