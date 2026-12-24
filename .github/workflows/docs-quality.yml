@@ -51,8 +51,13 @@ jobs:
 
       - name: axe-core accessibility (blocking)
         run: |
+          chromedriver_path="$(command -v chromedriver || true)"
+          if [ ! -x "$chromedriver_path" ]; then
+            echo "::error::ChromeDriver is required for the axe audit but is not executable or on PATH"
+            exit 1
+          fi
           for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
-            pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$(command -v chromedriver)" --exit "http://localhost:3000${route}"
+            pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --exit "http://localhost:3000${route}"
           done
 
       - name: Lighthouse CI (warning only, median of 3)
