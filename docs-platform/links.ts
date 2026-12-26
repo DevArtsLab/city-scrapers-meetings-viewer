@@ -21,13 +21,13 @@ export const DOC_LINKS: DocLinkGroup[] = [
     category: "Project",
     items: [
       {
-        label: "cityscrapers.org",
-        url: "https://cityscrapers.org/",
+        label: "city-scrapers.org",
+        url: "https://city-scrapers.org/",
         note: "The project home and legacy development guide",
       },
       {
-        label: "cityscrapers.org development docs",
-        url: "https://cityscrapers.org/docs/development/",
+        label: "city-scrapers.org development docs",
+        url: "https://city-scrapers.org/docs/development/",
         note: "Event schema, Legistar notes, how to create a spider",
       },
       {
@@ -71,7 +71,7 @@ export const DOC_LINKS: DocLinkGroup[] = [
       },
       {
         label: "GET + POST requests",
-        url: "https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city_scrapers/spiders/fortx_Fort_Worth_City_Council.py",
+        url: "https://github.com/City-Bureau/city-scrapers-fortx/blob/main/city_scrapers/spiders/fortx_fort_worth.py",
       },
       {
         label: "CSS selectors only",
