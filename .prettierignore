@@ -1,8 +1,0 @@
-# generated artifacts - regeneration owns the format, not prettier
-docs-platform/generated/
-docs-platform/drift/findings.json
-docs-platform/drift/report.md
-# mirrored sources - byte-faithful, never reformatted
-docs-platform/sources/
-# fumadocs generated
-.source/
