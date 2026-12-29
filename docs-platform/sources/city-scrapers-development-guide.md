@@ -270,7 +270,7 @@ Every spider must produce Meeting items that conform to the city-scrapers schema
 | location       | {"name": "...", "address": "..."}             | name is the room/floor/building; address is the full street address. Use empty strings if unavailable. Add a time\_notes value directing users to the agenda attachment for location details when unknown.                                            |
 | links          | List of {"href": "...", "title": "..."} dicts | Priority order: Agenda PDF \> Minutes PDF \> Video/Recording \> Other attachments. Always prefer PDF format. Include HTML or other formats when PDF is unavailable. The title value describes the document type (e.g., "Agenda", "Minutes", "Video"). |
 | source         | URL string                                    | Prefer the meeting's specific detail page URL. The listing page URL is acceptable if no detail page exists.                                                                                                                                           |
-| status         | "passed", "tentative", or "cancelled"         | passed \= start is before current datetime; tentative \= start is after current datetime; cancelled \= source explicitly confirms cancellation. A missing meeting is not sufficient evidence to mark cancelled.                                       |
+| status         | "passed", "tentative", "confirmed", or "cancelled"         | passed \= start is before current datetime; tentative \= start is after current datetime; cancelled \= source explicitly confirms cancellation. A missing meeting is not sufficient evidence to mark cancelled.                                       |
 
 #### **Title**
 

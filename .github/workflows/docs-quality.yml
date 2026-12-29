@@ -52,6 +52,10 @@ jobs:
       - name: axe-core accessibility (blocking)
         run: |
           chromedriver_path="$(command -v chromedriver || true)"
+          if [ -z "$chromedriver_path" ] && [ -n "${CHROMEWEBDRIVER:-}" ]; then
+            chromedriver_path="$CHROMEWEBDRIVER"
+            [ -d "$chromedriver_path" ] && chromedriver_path="$chromedriver_path/chromedriver"
+          fi
           if [ ! -x "$chromedriver_path" ]; then
             echo "::error::ChromeDriver is required for the axe audit but is not executable or on PATH"
             exit 1

@@ -124,10 +124,10 @@ Title of the meeting (e.g., “Regular council meeting”).
 Specific meeting description; empty string if unavailable.
 
 **classification (string)**  
-Type of meeting, based on predefined constants (eg. COUNCIL). UNCLASSIFIED if can’t be determined.
+Type of meeting, based on predefined constants (eg. COMMITTEE). Not classified if can’t be determined.
 
 **status (string)**  
-Meeting’s current status, based on predefined constants (eg. TENTATIVE, PASSED, CANCELED). Typically set by CityScrapersSpider’s \_get\_status method.
+Meeting’s current status, based on predefined constants (eg. TENTATIVE, PASSED, CONFIRMED, CANCELLED). Typically set by CityScrapersSpider’s \_get\_status method.
 
 **start (datetime)**  
 Naive datetime representing meeting start date and time.

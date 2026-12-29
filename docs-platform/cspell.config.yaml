@@ -6,6 +6,7 @@ files: []
 words:
   # project and platform names
   - cityscrapers
+  - msrezaie
   - documenters
   - fumadocs
   - keystatic
