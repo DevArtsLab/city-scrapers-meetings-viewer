@@ -43,7 +43,7 @@ jobs:
 
       - name: Start the app
         run: |
-          nohup pnpm run start -- -p 3000 > /tmp/next-server.log 2>&1 &
+          nohup pnpm run start -p 3000 > /tmp/next-server.log 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:3000/docs > /dev/null && break
             sleep 2
