@@ -1,0 +1,3 @@
+# data/scrapers/ holds checked-in test spider outputs used as viewer fixtures and
+# docs examples. Generated scraper output for real runs should stay untracked.
+allow:runtime-dir:data/
