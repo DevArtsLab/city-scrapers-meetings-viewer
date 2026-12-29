@@ -88,7 +88,7 @@ export function ConflictPanel() {
           <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
             {owner}
           </Typography>
-          <TableContainer component={Paper} variant="outlined">
+          <TableContainer component={Paper} variant="outlined" tabIndex={0}>
             <Table size="small">
               <TableHead>
                 <TableRow>
@@ -120,6 +120,10 @@ export function ConflictPanel() {
                         label={finding.confidence}
                         color={CONFIDENCE_COLOR[finding.confidence]}
                         size="small"
+                        variant="outlined"
+                        sx={{
+                          "& .MuiChip-label": { color: "text.primary" },
+                        }}
                       />
                     </TableCell>
                     <TableCell sx={{ minWidth: 260 }}>

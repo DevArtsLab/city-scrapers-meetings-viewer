@@ -79,7 +79,7 @@ function main() {
 
   const schema = {
     $comment:
-      "GENERATED FILE - do not edit. Run `npm run docs:schema` to regenerate. Input: lib/scraper-data.ts MeetingRecord + docs-platform/sources/city-scrapers-core/constants.py.",
+      "GENERATED FILE - do not edit. Run `pnpm run docs:schema` to regenerate. Input: lib/scraper-data.ts MeetingRecord + docs-platform/sources/city-scrapers-core/constants.py.",
     generated_from: ["lib/scraper-data.ts", CONSTANTS_REF],
     fields,
     statuses,
@@ -91,7 +91,7 @@ function main() {
     const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
     if (current !== out) {
       console.error(
-        "docs-platform/generated/meeting-schema.json is stale - run `npm run docs:schema`"
+        "docs-platform/generated/meeting-schema.json is stale - run `pnpm run docs:schema`"
       );
       process.exit(1);
     }

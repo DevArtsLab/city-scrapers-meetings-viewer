@@ -46,7 +46,7 @@ Each newsroom/lab in our network is fueled largely by citizen journalism, which 
 
 ### **Why we scrape**
 
-The Documenters.org platform is powered by public meeting information that the Documenters Network has been **scraping** from public agency websites since 2018\. We call this effort the [city scrapers project](https://cityscrapers.org/).
+The Documenters.org platform is powered by public meeting information that the Documenters Network has been **scraping** from public agency websites since 2018\. We call this effort the [city scrapers project](https://city-scrapers.org/).
 
 When a newsroom/lab joins our network, they provide us a list of local government agencies in their community (eg. city government, county government, local boards) and we build scrapers to extract meeting information from those websites. The information tends to be pretty basic: time and date of the meeting, location, and agenda information and meeting minutes if available.
 
@@ -124,10 +124,10 @@ Title of the meeting (e.g., “Regular council meeting”).
 Specific meeting description; empty string if unavailable.
 
 **classification (string)**  
-Type of meeting, based on predefined constants (eg. COUNCIL). UNCLASSIFIED if can’t be determined.
+Type of meeting, based on predefined constants (eg. COMMITTEE). Not classified if can’t be determined.
 
 **status (string)**  
-Meeting’s current status, based on predefined constants (eg. TENTATIVE, PASSED, CANCELED). Typically set by CityScrapersSpider’s \_get\_status method.
+Meeting’s current status, based on predefined constants (eg. TENTATIVE, PASSED, CONFIRMED, CANCELLED). Typically set by CityScrapersSpider’s \_get\_status method.
 
 **start (datetime)**  
 Naive datetime representing meeting start date and time.
@@ -150,9 +150,9 @@ List of dictionaries with title and href for relevant links (eg. agenda, minutes
 **source (string)**:  
 URL for the page the meeting was scraped from (eg. "www.localgovtsite.gov/meeting/2024-01-01-regular-meeting.html"
 
-You can read more about our schema [here](https://cityscrapers.org/docs/development/#event-schema) in our docs.
+You can read more about our schema [here](https://city-scrapers.org/docs/development/#meeting-items) in our docs.
 
-The best way to understand our scrapers, of course, is to write one. Although dated, our [documentation](https://cityscrapers.org/) should still provide an accurate guide on how to [create a new spider](https://cityscrapers.org/docs/development/) in a city-scraper project and how to trigger it.
+The best way to understand our scrapers, of course, is to write one. Although dated, our [documentation](https://city-scrapers.org/) should still provide an accurate guide on how to [create a new spider](https://city-scrapers.org/docs/development/) in a city-scraper project and how to trigger it.
 
 ### **Expectations and tips**
 

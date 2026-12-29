@@ -32,6 +32,7 @@ export default function PageHeader({
     >
       {backHref && <BackLink href={backHref} label={backLabel} />}
       <Typography
+        component="h1"
         sx={{
           fontWeight: 600,
           fontSize: { xs: "1.25rem", sm: "1.5rem" },

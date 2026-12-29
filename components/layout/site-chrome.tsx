@@ -21,7 +21,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <SiteHeader />
       <Box
-        component="main"
+        component={pathname.startsWith("/docs") ? "div" : "main"}
         sx={{ display: "flex", flexDirection: "column", flex: 1 }}
       >
         {children}

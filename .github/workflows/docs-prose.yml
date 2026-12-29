@@ -34,10 +34,12 @@ jobs:
             content/**/*.md
             docs-platform/**/*.md
 
+      - uses: pnpm/action-setup@v4
+
       - name: Spell check changed files
         if: steps.changed.outputs.any_changed == 'true'
         run: |
-          npx -y cspell@10.3.0 --no-progress --config docs-platform/cspell.config.yaml \
+          pnpm dlx cspell@10.3.0 --no-progress --config docs-platform/cspell.config.yaml \
             ${{ steps.changed.outputs.all_changed_files }}
 
       - name: Vale lint changed files
