@@ -1,13 +1,13 @@
 # Docs platform automation flows
 
-The four `docs:*` npm scripts and where they run. Each lane is one
+The four `docs:*` package scripts and where they run. Each lane is one
 automation in `docs-platform/engine/`; the last lane is the CI gate that
 enforces it. Source of truth for the "docs platform automations" diagram
 on the City Scrapers FigJam board.
 
 ```mermaid
 flowchart LR
-  subgraph sync["npm run docs:sync - engine/sync-sources.ts"]
+  subgraph sync["pnpm run docs:sync - engine/sync-sources.ts"]
     direction TB
     syncIn[("sources.json - one entry per mirror")]
     syncFetchable{"github.com blob URL?"}
@@ -25,7 +25,7 @@ flowchart LR
     syncWrite --> syncBump
   end
 
-  subgraph drift["npm run docs:drift / docs:drift:check - engine/check.ts"]
+  subgraph drift["pnpm run docs:drift / docs:drift:check - engine/check.ts"]
     direction TB
     claims{{"drift/claims.ts - master source plus restatements per subject"}}
     extract[["engine/extract.ts - pull each side's asserted value"]]
@@ -42,7 +42,7 @@ flowchart LR
     corpus -.->|"same evaluateClaims"| evaluate
   end
 
-  subgraph schema["npm run docs:schema / docs:schema:check - engine/generate-schema.ts"]
+  subgraph schema["pnpm run docs:schema / docs:schema:check - engine/generate-schema.ts"]
     direction TB
     iface[["lib/scraper-data.ts - MeetingRecord interface"]]
     vocab[["constants.py mirror - STATUSES + CLASSIFICATIONS"]]
@@ -59,7 +59,7 @@ flowchart LR
     schemaOut --> rendered
   end
 
-  subgraph links["npm run docs:links - engine/check-links.ts"]
+  subgraph links["pnpm run docs:links - engine/check-links.ts"]
     direction TB
     walk["walk content/docs *.mdx plus README.md"]
     collect["collect markdown links and JSX hrefs"]

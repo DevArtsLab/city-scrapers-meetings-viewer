@@ -2,7 +2,7 @@
 
 ER view of the `MeetingRecord` contract from `lib/scraper-data.ts` plus the
 status/classification vocabularies from `docs-platform/generated/
-meeting-schema.json`. Regenerate the vocabularies with `npm run docs:schema`.
+meeting-schema.json`. Regenerate the vocabularies with `pnpm run docs:schema`.
 
 ```mermaid
 erDiagram

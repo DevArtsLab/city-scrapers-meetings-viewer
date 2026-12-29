@@ -2,7 +2,7 @@
 
 Sync manifest for the City Scrapers FigJam board. The `.md` files in this
 directory are the source of truth; the board is regenerated from them with
-the Figma MCP `generate_diagram` tool (see the figjam-sync skill).
+the Figma MCP `generate_diagram` tool.
 
 - `figjam_url`: https://www.figma.com/board/0TXHEIqgEG6RWhsOBJ2dt3/meetings-viewer-data-pipeline
 - `figjam_file_key`: `0TXHEIqgEG6RWhsOBJ2dt3`
