@@ -34,6 +34,7 @@ jobs:
             content/**/*.md
             docs-platform/**/*.md
           separator: "\n"
+          safe_output: false
 
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
 
