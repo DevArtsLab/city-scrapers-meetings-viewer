@@ -60,9 +60,24 @@ jobs:
             echo "::error::ChromeDriver is required for the axe audit but is not executable or on PATH"
             exit 1
           fi
+          status=0
           for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
-            pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --exit "http://localhost:3000${route}"
+            report="/tmp/axe$(echo "$route" | tr '/' '_').json"
+            if ! pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --save "$report" "http://localhost:3000${route}"; then
+              status=1
+              echo "::group::axe detail for ${route}"
+              cat "$report" | python3 -c 'import json,sys
+for page in json.load(sys.stdin):
+    for v in page.get("violations", []):
+        print("#", v["id"])
+        for n in v["nodes"]:
+            print(" ", n["html"][:140])
+            for c in n.get("any", []):
+                print("   ", c.get("message", "")[:220])'
+              echo "::endgroup::"
+            fi
           done
+          exit $status
 
       - name: Lighthouse CI (warning only, median of 3)
         id: lighthouse
