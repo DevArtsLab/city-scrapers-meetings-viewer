@@ -18,5 +18,6 @@
     "figma.config.json",
     "figjam/"
   ],
-  "$comment_review": "review_at_handoff items are agent-tool shims and design artifacts: decide per partner tooling whether they ship or get deleted with the lab paths."
+  "$comment_review": "review_at_handoff items are agent-tool shims and design artifacts: decide per partner tooling whether they ship or get deleted with the lab paths.",
+  "$comment_tooling": "Self-containment rule: this file is repo-owned data, not a managed artifact. The handoff tool that consumes it lives in one place and parses tolerantly; schema or logic changes never ship to repos as rollout PRs, and this file is never registered in fleet-sync or any per-repo automation."
 }
