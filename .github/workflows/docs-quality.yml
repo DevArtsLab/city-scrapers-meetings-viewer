@@ -62,7 +62,7 @@ jobs:
           fi
           status=0
           for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
-            report="/tmp/axe$(echo "$route" | tr '/' '_').json"
+            report="axe$(echo "$route" | tr '/' '_').json"
             if ! pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --save "$report" "http://localhost:3000${route}"; then
               status=1
               echo "::group::axe detail for ${route}"
