@@ -143,8 +143,14 @@ function evaluate(records: MeetingRecord[]): Check[] {
         : `${noSource} records lack a valid source URL`,
   });
 
-  // Duplicates via the same union-find the viewer table uses
-  const dupInfo = buildDuplicateGroups(records);
+  // Duplicates via the same union-find the viewer table uses. Records lacking
+  // a string start/title already fail "required fields"; they cannot be
+  // grouped, so skip them here instead of throwing on .trim().
+  const dupInfo = buildDuplicateGroups(
+    records.filter(
+      (r) => typeof r?.start === "string" && typeof r?.title === "string"
+    )
+  );
   const dupGroups = new Set(
     dupInfo.filter((d) => d.isDuplicate).map((d) => d.groupIndex)
   ).size;
@@ -174,6 +180,12 @@ export function RubricReport() {
       const parsed = JSON.parse(input) as unknown;
       if (!Array.isArray(parsed))
         return { checks: [], error: "expected a JSON array", count: 0 };
+      if (!parsed.every((r) => r !== null && typeof r === "object"))
+        return {
+          checks: [],
+          error: "expected an array of record objects",
+          count: 0,
+        };
       return {
         checks: evaluate(parsed as MeetingRecord[]),
         error: null,

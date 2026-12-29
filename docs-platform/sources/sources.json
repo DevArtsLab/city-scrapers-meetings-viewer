@@ -13,7 +13,7 @@
       "ref": "docs-platform/sources/city-scrapers-development-guide.md",
       "origin": "Code The Dream (Google Docs)",
       "url": "https://docs.google.com/document/d/1EW1WqadB_EJig3qAiQkZgOUserl17OmSJST1TcFC5vQ",
-      "synced_at": "2026-09-12",
+      "synced_at": "2026-12-29",
       "ttl_days": 90
     },
     {
@@ -33,7 +33,7 @@
     {
       "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
       "origin": "City Bureau / Documenters Network",
-      "synced_at": "2026-12-17",
+      "synced_at": "2026-12-29",
       "ttl_days": 90
     },
     {
@@ -46,7 +46,7 @@
     {
       "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
       "origin": "Public Data Works (mirrored agent skill)",
-      "synced_at": "2026-09-12",
+      "synced_at": "2026-12-29",
       "ttl_days": 90
     }
   ]
