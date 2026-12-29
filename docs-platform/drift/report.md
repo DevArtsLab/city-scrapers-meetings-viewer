@@ -1,6 +1,6 @@
 # Docs drift report
 
-12 finding(s) across 11 claims (4 muted).
+10 finding(s) across 11 claims (4 muted).
 
 Standing view: [/docs/conflicts](/docs/conflicts). Machine-readable: [docs-platform/drift/findings.json](findings.json).
 
@@ -46,11 +46,6 @@ Standing view: [/docs/conflicts](/docs/conflicts). Machine-readable: [docs-platf
   - source: `docs-platform/sources/city-scrapers-core/constants.py` = null
     - snapshot from 2026-09-14 is older than 30 days - re-sync from origin
   - action: Re-sync docs-platform/sources/city-scrapers-core/constants.py from its upstream origin and bump synced_at in sources.json.
-- **mirrored source freshness: docs-platform/sources/city-scrapers-development-guide.md** (prompt) `[14060e145ac6ac05]`
-  - master: `docs-platform/sources/city-scrapers-development-guide.md` = null
-  - source: `docs-platform/sources/city-scrapers-development-guide.md` = null
-    - snapshot from 2026-09-12 is older than 90 days - re-sync from origin
-  - action: Re-sync docs-platform/sources/city-scrapers-development-guide.md from its upstream origin and bump synced_at in sources.json.
 - **mirrored source freshness: docs-platform/sources/meetings-viewer-technical-specification.md** (prompt) `[3780a433e34d75e5]`
   - master: `docs-platform/sources/meetings-viewer-technical-specification.md` = null
   - source: `docs-platform/sources/meetings-viewer-technical-specification.md` = null
@@ -61,11 +56,6 @@ Standing view: [/docs/conflicts](/docs/conflicts). Machine-readable: [docs-platf
   - source: `docs-platform/sources/pdw-code-review-issues.mdx` = null
     - snapshot from 2026-08-28 is older than 90 days - re-sync from origin
   - action: Re-sync docs-platform/sources/pdw-code-review-issues.mdx from its upstream origin and bump synced_at in sources.json.
-- **mirrored source freshness: docs-platform/sources/skills/spider-review/SKILL.md** (prompt) `[1fb876b4363018c1]`
-  - master: `docs-platform/sources/skills/spider-review/SKILL.md` = null
-  - source: `docs-platform/sources/skills/spider-review/SKILL.md` = null
-    - snapshot from 2026-09-12 is older than 90 days - re-sync from origin
-  - action: Re-sync docs-platform/sources/skills/spider-review/SKILL.md from its upstream origin and bump synced_at in sources.json.
 
 ## Muted
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:07:46.231Z",
+  "generated_at": "2026-12-29T20:10:22.087Z",
   "findings": [
     {
       "id": "status-vocabulary::docs-platform/sources/city-scraper-project-tech-guide.md",
@@ -306,27 +306,6 @@
       "fingerprint": "aef97043647721ea"
     },
     {
-      "id": "stale-mirror::docs-platform/sources/city-scrapers-development-guide.md",
-      "claim": "stale-mirror",
-      "subject": "mirrored source freshness: docs-platform/sources/city-scrapers-development-guide.md",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Re-sync docs-platform/sources/city-scrapers-development-guide.md from its upstream origin and bump synced_at in sources.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-development-guide.md",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "docs-platform/sources/city-scrapers-development-guide.md",
-          "value": null,
-          "note": "snapshot from 2026-09-12 is older than 90 days - re-sync from origin"
-        }
-      ],
-      "fingerprint": "14060e145ac6ac05"
-    },
-    {
       "id": "stale-mirror::docs-platform/sources/meetings-viewer-technical-specification.md",
       "claim": "stale-mirror",
       "subject": "mirrored source freshness: docs-platform/sources/meetings-viewer-technical-specification.md",
@@ -367,27 +346,6 @@
         }
       ],
       "fingerprint": "d55680beea6147cb"
-    },
-    {
-      "id": "stale-mirror::docs-platform/sources/skills/spider-review/SKILL.md",
-      "claim": "stale-mirror",
-      "subject": "mirrored source freshness: docs-platform/sources/skills/spider-review/SKILL.md",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Re-sync docs-platform/sources/skills/spider-review/SKILL.md from its upstream origin and bump synced_at in sources.json.",
-      "master": {
-        "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
-          "value": null,
-          "note": "snapshot from 2026-09-12 is older than 90 days - re-sync from origin"
-        }
-      ],
-      "fingerprint": "1fb876b4363018c1"
     }
   ],
   "overlap": [
