@@ -36,7 +36,7 @@ export default async function Page({
 
   const MdxContent = page.data.body;
   const markdownUrl = `${page.url}.md`;
-  const githubUrl = `${siteConfig.repoUrl}/blob/main/content/docs/${page.path}`;
+  const githubUrl = `${siteConfig.repoUrl}/blob/CS-121-docs-platform-implementation-phase-2/content/docs/${page.path}`;
 
   return (
     <DocsPage
