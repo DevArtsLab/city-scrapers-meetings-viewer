@@ -59,7 +59,7 @@ function parseLocalDate(s: string): Date | null {
   if (!s) return null;
   const [y, m, d] = s.split("-").map(Number);
   const date = new Date(y, m - 1, d, 0, 0, 0, 0);
-  return isNaN(date.getTime()) ? null : date;
+  return Number.isNaN(date.getTime()) ? null : date;
 }
 
 /**
@@ -182,7 +182,7 @@ export function useMeetingFilters(
           const isWithinDateRange = (dateStr: string | undefined) => {
             if (!dateStr) return false;
             const meetingDate = new Date(dateStr);
-            if (isNaN(meetingDate.getTime())) return false;
+            if (Number.isNaN(meetingDate.getTime())) return false;
             if (from && meetingDate < from) return false;
             if (toDate && meetingDate > toDate) return false;
             return true;

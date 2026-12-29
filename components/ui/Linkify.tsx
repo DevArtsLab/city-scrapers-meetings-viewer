@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import type { ReactNode, MouseEvent } from "react";
 
 const URL_REGEX = /https?:\/\/[^\s]+/g;
-const TRAILING_PUNCTUATION_REGEX = /[.,;:!?'"]+$/;
+const TRAILING_PUNCTUATION = new Set([".", ",", ";", ":", "!", "?", "\'", '"']);
 
 function stopClickPropagation(event: MouseEvent) {
   event.stopPropagation();
@@ -14,9 +14,8 @@ function stopClickPropagation(event: MouseEvent) {
  * end in one (e.g. Wikipedia disambiguation links) keep it.
  */
 function trimTrailingPunctuation(url: string): string {
-  const punctuationMatch = url.match(TRAILING_PUNCTUATION_REGEX);
-  if (punctuationMatch) {
-    url = url.slice(0, url.length - punctuationMatch[0].length);
+  while (url && TRAILING_PUNCTUATION.has(url[url.length - 1])) {
+    url = url.slice(0, -1);
   }
 
   while (url.endsWith(")")) {

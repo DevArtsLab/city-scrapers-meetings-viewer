@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
  * server or client component under /scrapers and renders a fallback UI with
  * the error message, digest ID, and a retry button.
  */
-export default function Error({
+export default function ViewerError({
   error,
   reset,
 }: {
