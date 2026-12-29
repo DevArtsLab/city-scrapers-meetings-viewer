@@ -9,9 +9,11 @@
     ".github/workflows/fleet-sync.yml",
     ".repo-hygiene",
     ".agents/",
+    ".log/",
     "docs-platform/lab-paths.json"
   ],
   "review_at_handoff": [
+    "AGENTS.md",
     "CLAUDE.md",
     "figma.config.json",
     "figjam/"
