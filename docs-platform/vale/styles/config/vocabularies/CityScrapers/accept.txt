@@ -6,6 +6,7 @@
 [Kk]eystatic
 [Aa]irtable
 [Ll]egistar
+[Dd]atetime
 [Cc]ivic[Cc]lerk
 [Dd]ocumenters
 [Cc]ity[- ][Ss]crapers
