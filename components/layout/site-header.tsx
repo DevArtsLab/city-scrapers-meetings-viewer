@@ -125,7 +125,11 @@ export function SiteHeader() {
 
   return (
     <Box
-      component="header"
+      component={pathname.startsWith("/docs") ? "div" : "header"}
+      {...(pathname.startsWith("/docs") && {
+        role: "region",
+        "aria-label": "Site header",
+      })}
       sx={{
         position: "sticky",
         top: 0,
@@ -196,10 +200,10 @@ export function SiteHeader() {
                   px: 1.25,
                   ...(item.variant === "tonal" && {
                     bgcolor:
-                      "rgba(var(--mui-palette-primary-mainChannel) / 0.12)",
+                      "rgba(var(--mui-palette-primary-mainChannel) / 0.06)",
                     "&:hover": {
                       bgcolor:
-                        "rgba(var(--mui-palette-primary-mainChannel) / 0.2)",
+                        "rgba(var(--mui-palette-primary-mainChannel) / 0.12)",
                     },
                   }),
                 }}

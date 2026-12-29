@@ -163,7 +163,7 @@ export function Modes() {
                   <Typography
                     sx={{
                       fontSize: "0.75rem",
-                      color: "text.disabled",
+                      color: "text.secondary",
                     }}
                   >
                     Source
