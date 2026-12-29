@@ -41,7 +41,7 @@ Scraper setup guide:
 
 - [https://github.com/City-Bureau/city-scrapers-losca/blob/main/city\_scrapers/spiders/losca\_Public\_Works.py](https://github.com/City-Bureau/city-scrapers-losca/blob/main/city_scrapers/spiders/losca_Public_Works.py)
 
-5. Spider that is done with ‘legister’ (package used for scrapping off of websites that make use [ASP.NET](http://ASP.NET) framework). [Documentation](https://city-scrapers.org/docs/development/#legistar)
+5. Spider that is done with ‘legistar’ (package used for scrapping off of websites that make use [ASP.NET](http://ASP.NET) framework). [Documentation](https://city-scrapers.org/docs/development/#legistar)
 
 - [https://github.com/City-Bureau/city-scrapers-losca/blob/main/city\_scrapers/spiders/losca\_Metro\_Transit.py](https://github.com/City-Bureau/city-scrapers-losca/blob/main/city_scrapers/spiders/losca_Metro_Transit.py)
 

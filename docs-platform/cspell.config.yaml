@@ -7,6 +7,27 @@ words:
   # project and platform names
   - cityscrapers
   - msrezaie
+  - localgovtsite
+  - charnc
+  - meck
+  # python and library terms
+  - asyncio
+  - dataclass
+  - docstrings
+  - defaultdict
+  - elif
+  - getall
+  - hardcodeable
+  - isclose
+  - isinstance
+  - itertools
+  - kwargs
+  - metaclass
+  - pathlib
+  - pytz
+  - stdlib
+  - venv
+  - unsanitized
   - documenters
   - fumadocs
   - keystatic
