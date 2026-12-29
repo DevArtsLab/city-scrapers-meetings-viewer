@@ -50,12 +50,16 @@ function parseInterface(text: string, name: string): SchemaField[] {
 
   const fields: SchemaField[] = [];
   for (const line of body.split("\n")) {
-    const fm = line.match(
-      /^\s*([A-Za-z_][A-Za-z0-9_]*)(\?)?\s*:\s*(.+?);?\s*$/
-    );
-    if (!fm) continue;
-    const [, fieldName, optional, type] = fm;
-    if (fieldName.startsWith("_")) continue;
+    const trimmed = line.trim();
+    const colon = trimmed.indexOf(":");
+    if (colon <= 0) continue;
+    let fieldName = trimmed.slice(0, colon).trim();
+    const optional = fieldName.endsWith("?");
+    if (optional) fieldName = fieldName.slice(0, -1);
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(fieldName)) continue;
+    let type = trimmed.slice(colon + 1).trim();
+    if (type.endsWith(";")) type = type.slice(0, -1).trimEnd();
+    if (!type || fieldName.startsWith("_")) continue;
     fields.push({ name: fieldName, type, required: !optional });
   }
   return fields;

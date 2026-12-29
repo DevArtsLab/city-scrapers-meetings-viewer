@@ -95,6 +95,12 @@ function labelize(tokens: string[]): string[] {
     .filter(Boolean);
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end -= 1;
+  return value.slice(0, end);
+}
+
 export interface ExtractResult {
   /** Constant-name set (python-constants) or asserted token set. */
   names?: string[];
@@ -186,7 +192,7 @@ export function extract(spec: ExtractSpec, ref: string): ExtractResult | null {
         const m = line.match(/^(\s*)(\S+)/);
         if (!m) continue;
         const indent = m[1].length;
-        const seg = m[2].replace(/\/+$/, "");
+        const seg = stripTrailingSlashes(m[2]);
         while (stack.length && stack[stack.length - 1].indent >= indent)
           stack.pop();
         paths.push([...stack.map((s) => s.seg), seg].join("/"));

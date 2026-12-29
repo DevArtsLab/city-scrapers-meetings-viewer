@@ -58,12 +58,22 @@ function slugify(heading: string): string {
     .replace(/\s+/g, "-");
 }
 
+function headingText(line: string): string | null {
+  let hashes = 0;
+  while (hashes < line.length && line[hashes] === "#") hashes += 1;
+  if (hashes < 1 || hashes > 6) return null;
+  if (line[hashes] !== " " && line[hashes] !== "\t") return null;
+  return line.slice(hashes).trim();
+}
+
 function headings(file: string): Set<string> {
   const text = readFileSync(file, "utf8");
   const slugs = new Set<string>();
-  for (const m of text.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)) {
-    slugs.add(slugify(m[1].replace(/\{#[^}]+\}\s*$/, "").trim()));
-    const custom = m[1].match(/\{#([^}]+)\}\s*$/);
+  for (const line of text.split("\n")) {
+    const heading = headingText(line);
+    if (!heading) continue;
+    slugs.add(slugify(heading.replace(/\{#[^}]+\}\s*$/, "").trim()));
+    const custom = heading.match(/\{#([^}]+)\}\s*$/);
     if (custom) slugs.add(custom[1]);
   }
   // <LinkIndex /> renders one anchor per registry category - same slugify
@@ -79,8 +89,8 @@ function linksIn(file: string): { raw: string; line: number }[] {
   const text = readFileSync(file, "utf8");
   const out: { raw: string; line: number }[] = [];
   const patterns = [
-    /\[[^\]]*\]\(([^)\s]+)\)/g, // [text](href)
-    /href=["']([^"']+)["']/g, // href="..."
+    /\[[^\]]*\]\(([^)\s]+)\)/g, // NOSONAR linear negated classes: [text](href)
+    /href=["']([^"']+)["']/g, // NOSONAR linear negated classes: href="..."
   ];
   for (const re of patterns) {
     for (const m of text.matchAll(re)) {
