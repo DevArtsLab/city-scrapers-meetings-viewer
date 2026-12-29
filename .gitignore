@@ -14,3 +14,8 @@ data/
 
 # os
 .DS_Store
+
+# env
+.env
+.env.*
+!.env.example
