@@ -13,7 +13,7 @@ in MDX, which is Markdown with support for React components.
 ### The git path (for developers)
 
 1. Edit the `.mdx` files in `content/docs/`.
-2. Run `npm run dev` and check your changes at
+2. Run `pnpm run dev` and check your changes at
    [http://localhost:3000/docs](http://localhost:3000/docs).
 3. Open a PR. Vercel will generate a preview URL.
 
@@ -107,8 +107,8 @@ under `components/docs/` + `content/docs/` + `docs-platform/`, viewer under
 ### Running locally
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 The dev server starts at [http://localhost:3000](http://localhost:3000).
@@ -116,20 +116,20 @@ The dev server starts at [http://localhost:3000](http://localhost:3000).
 ### Docs commands
 
 ```bash
-npm run docs:drift        # rewrite findings.json + report.md
-npm run docs:drift:check  # same, exiting 1 on blocking findings
-npm run docs:drift:test   # fixture-corpus recall/precision test
-npm run docs:schema       # regenerate docs-platform/generated/meeting-schema.json
-npm run docs:schema:check # fail if the generated schema is stale
-npm run docs:links        # internal link + anchor check over content/docs
-npm run docs:sync         # re-sync mirrored upstream sources
+pnpm run docs:drift        # rewrite findings.json + report.md
+pnpm run docs:drift:check  # same, exiting 1 on blocking findings
+pnpm run docs:drift:test   # fixture-corpus recall/precision test
+pnpm run docs:schema       # regenerate docs-platform/generated/meeting-schema.json
+pnpm run docs:schema:check # fail if the generated schema is stale
+pnpm run docs:links        # internal link + anchor check over content/docs
+pnpm run docs:sync         # re-sync mirrored upstream sources
 ```
 
 ### Opening a PR
 
 1. Create a branch from the current production branch.
 2. Make your changes.
-3. Run `npm run lint` and `npm run build` to verify.
+3. Run `pnpm run lint` and `pnpm run build` to verify.
 4. Open a PR with a clear description of what changed and why.
 
 <Callout type="warn">

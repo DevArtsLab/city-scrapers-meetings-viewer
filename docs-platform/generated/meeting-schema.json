@@ -1,5 +1,5 @@
 {
-  "$comment": "GENERATED FILE - do not edit. Run `npm run docs:schema` to regenerate. Input: lib/scraper-data.ts MeetingRecord + docs-platform/sources/city-scrapers-core/constants.py.",
+  "$comment": "GENERATED FILE - do not edit. Run `pnpm run docs:schema` to regenerate. Input: lib/scraper-data.ts MeetingRecord + docs-platform/sources/city-scrapers-core/constants.py.",
   "generated_from": [
     "lib/scraper-data.ts",
     "docs-platform/sources/city-scrapers-core/constants.py"

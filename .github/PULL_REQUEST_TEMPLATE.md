@@ -16,7 +16,7 @@ Issue #:
      see /docs/conflicts for the standing view. -->
 
 - [ ] Docs updated (or not needed)
-- [ ] `npm run docs:drift` run locally; new findings resolved or muted with a reason in `docs-platform/drift/mutes.json`
+- [ ] `pnpm run docs:drift` run locally; new findings resolved or muted with a reason in `docs-platform/drift/mutes.json`
 
 ## Anything to note?
 
