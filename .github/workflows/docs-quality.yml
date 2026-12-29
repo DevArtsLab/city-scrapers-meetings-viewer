@@ -66,14 +66,7 @@ jobs:
             if ! pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --save "$report" "http://localhost:3000${route}"; then
               status=1
               echo "::group::axe detail for ${route}"
-              cat "$report" | python3 -c 'import json,sys
-for page in json.load(sys.stdin):
-    for v in page.get("violations", []):
-        print("#", v["id"])
-        for n in v["nodes"]:
-            print(" ", n["html"][:140])
-            for c in n.get("any", []):
-                print("   ", c.get("message", "")[:220])'
+              cat "$report" | python3 -c "import json,sys; [print('#',v['id']) or [print(' ',n['html'][:140],'|',[c.get('message','')[:220] for c in n.get('any',[])]) for n in v['nodes']] for page in json.load(sys.stdin) for v in page.get('violations',[])]"
               echo "::endgroup::"
             fi
           done
