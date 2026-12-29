@@ -26,7 +26,7 @@ jobs:
           BASE: ${{ github.event.repository.default_branch }}
         run: |
           set -e
-          existing=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          existing=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json number --limit 1 --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             echo "PR #$existing already open for $BRANCH - nothing to do"
             exit 0

@@ -33,19 +33,22 @@ jobs:
             content/**/*.mdx
             content/**/*.md
             docs-platform/**/*.md
+          json: true
 
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
 
       - name: Spell check changed files
         if: steps.changed.outputs.any_changed == 'true'
+        env:
+          CHANGED_FILES: ${{ steps.changed.outputs.all_changed_files }}
         run: |
-          pnpm dlx cspell@10.3.0 --no-progress --config docs-platform/cspell.config.yaml \
-            ${{ steps.changed.outputs.all_changed_files }}
+          mapfile -d '' -t files < <(printf '%s' "$CHANGED_FILES" | jq -j '.[] + "\u0000"')
+          pnpm dlx cspell@10.3.0 --no-progress --config docs-platform/cspell.config.yaml "${files[@]}"
 
       - name: Vale lint changed files
         if: steps.changed.outputs.any_changed == 'true'
         uses: errata-ai/vale-action@85f9f7f2c5f449ac0ae5b66662961bae3f77ca6a # v2
         with:
-          files: ${{ steps.changed.outputs.all_changed_files }}
+          files: ${{ join(fromJSON(steps.changed.outputs.all_changed_files), ' ') }}
           vale_flags: "--minAlertLevel=warning"
           fail_on_error: false

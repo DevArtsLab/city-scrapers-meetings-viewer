@@ -1,4 +1,21 @@
 {
   "$comment": "Mute entries suppress a known-accepted drift finding by fingerprint (see the fingerprint in findings.json or report.md). A mute expires automatically when the disagreeing values change, because the fingerprint hashes them in. `expires` (YYYY-MM-DD) is optional.",
-  "mutes": []
+  "mutes": [
+    {
+      "fingerprint": "f820fd38c779b57a",
+      "reason": "Mirror mirrors the upstream tech guide verbatim; upstream writes CANCELED where constants.py uses cancelled. Cannot edit the mirror."
+    },
+    {
+      "fingerprint": "830d425dea6f0715",
+      "reason": "Mirror mirrors the upstream development guide verbatim; its status table omits confirmed. Cannot edit the mirror."
+    },
+    {
+      "fingerprint": "e2c9f2505e27c7e0",
+      "reason": "Mirror mirrors the upstream spider-review SKILL.md verbatim; it omits confirmed from the status list. Cannot edit the mirror."
+    },
+    {
+      "fingerprint": "dcc71a2b070b5c50",
+      "reason": "Mirror mirrors the upstream tech guide verbatim; upstream uses legacy COUNCIL/UNCLASSIFIED names not present in constants.py. Cannot edit the mirror."
+    }
+  ]
 }
