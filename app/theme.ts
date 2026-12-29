@@ -10,7 +10,7 @@ const theme = createTheme({
     light: {
       palette: {
         primary: {
-          main: "#4f7cc7",
+          main: "#4670b4",
         },
       },
     },

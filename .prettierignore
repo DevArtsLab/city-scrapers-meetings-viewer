@@ -1,4 +1,5 @@
 # generated artifacts - regeneration owns the format, not prettier
+pnpm-lock.yaml
 docs-platform/generated/
 docs-platform/drift/findings.json
 docs-platform/drift/report.md
