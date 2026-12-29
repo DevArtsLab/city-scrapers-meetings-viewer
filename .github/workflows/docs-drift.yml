@@ -52,7 +52,7 @@ jobs:
       - name: Verify committed findings are current
         run: |
           git diff --exit-code -I'generated_at' -- docs-platform/drift/findings.json docs-platform/drift/report.md \
-            || (echo "findings.json/report.md are stale - run 'npm run docs:drift' and commit the result" && exit 1)
+            || (echo "findings.json/report.md are stale - run 'pnpm run docs:drift' and commit the result" && exit 1)
 
       - name: Upload findings artifact
         uses: actions/upload-artifact@v4
