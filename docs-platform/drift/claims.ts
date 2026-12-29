@@ -422,7 +422,7 @@ export const claims: Claim[] = [
         exhaustive: true,
         extract: {
           type: "regex-set",
-          pattern: "npm run (docs:[a-z:-]+)",
+          pattern: "pnpm run (docs:[a-z:-]+)",
         },
       },
     ],

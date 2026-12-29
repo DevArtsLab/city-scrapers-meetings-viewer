@@ -42,3 +42,10 @@
 html {
   overscroll-behavior: none;
 }
+
+/* WCAG AA: fumadocs renders the active sidebar/TOC item as fd-primary text
+   over a 10% primary tint (~4.3:1). primary-dark keeps the same hue and
+   reaches 4.5:1+ on the tinted background in both color schemes. */
+.data-\[active\=true\]\:text-fd-primary[data-active="true"] {
+  color: var(--mui-palette-primary-dark);
+}

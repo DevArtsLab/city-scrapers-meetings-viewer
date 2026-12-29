@@ -411,7 +411,7 @@ Check each field in the output:
 | `timezone`       | Correct for location (e.g., `America/Los_Angeles`)            |
 | `location`       | Has `name` and/or `address`, not empty                        |
 | `links`          | Array with `href` and `title`, URLs are valid                 |
-| `status`         | One of: `tentative`, `passed`, `cancelled`                    |
+| `status`         | One of: `cancelled`, `tentative`, `confirmed`, `passed`                    |
 | `classification` | Valid constant (BOARD, COMMITTEE, COMMISSION, etc.)           |
 | `source`         | Valid URL pointing to source page                             |
 | `id`             | Unique across all items                                       |

@@ -1,172 +1,257 @@
 {
-  "generated_at": "2026-09-14T20:36:40.344Z",
+  "generated_at": "2026-12-29T15:41:29.686Z",
   "findings": [
     {
-      "id": "status-vocabulary::docs-platform/sources/city-scraper-project-tech-guide.md",
+      "id": "status-vocabulary::data/scrapers/test_spider1.json",
       "claim": "status-vocabulary",
       "subject": "meeting.status vocabulary",
-      "confidence": "certain",
-      "blocking": true,
+      "confidence": "prompt",
+      "blocking": false,
       "owner": "@msrezaie",
-      "action": "Do not edit the mirror. Check whether upstream docs-platform/sources/city-scrapers-core/constants.py changed; if the mirror is stale, re-sync it and update sources.json.",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
       "master": {
         "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": [
-          "cancelled",
-          "tentative",
-          "confirmed",
-          "passed"
-        ]
+        "value": null
       },
       "evidence": [
         {
-          "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
-          "value": [
-            "TENTATIVE",
-            "PASSED",
-            "CANCELED"
-          ],
-          "extra": [
-            "CANCELED"
-          ]
+          "ref": "data/scrapers/test_spider1.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
         }
       ],
-      "fingerprint": "f820fd38c779b57a"
+      "fingerprint": "73df694ee193ed6a"
     },
     {
-      "id": "status-vocabulary::docs-platform/sources/city-scrapers-development-guide.md",
+      "id": "status-vocabulary::data/scrapers/test_spider2.json",
       "claim": "status-vocabulary",
       "subject": "meeting.status vocabulary",
-      "confidence": "certain",
-      "blocking": true,
+      "confidence": "prompt",
+      "blocking": false,
       "owner": "@msrezaie",
-      "action": "Do not edit the mirror. Check whether upstream docs-platform/sources/city-scrapers-core/constants.py changed; if the mirror is stale, re-sync it and update sources.json.",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.",
       "master": {
         "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": [
-          "cancelled",
-          "tentative",
-          "confirmed",
-          "passed"
-        ]
+        "value": null
       },
       "evidence": [
         {
-          "ref": "docs-platform/sources/city-scrapers-development-guide.md",
-          "value": [
-            "passed",
-            "tentative",
-            "cancelled"
-          ],
-          "missing": [
-            "confirmed"
-          ]
+          "ref": "data/scrapers/test_spider2.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
         }
       ],
-      "fingerprint": "830d425dea6f0715"
+      "fingerprint": "8cfa00a92071cc63"
     },
     {
-      "id": "status-vocabulary::docs-platform/sources/skills/spider-review/SKILL.md",
+      "id": "status-vocabulary::data/scrapers/test_spider3_duplicates.json",
       "claim": "status-vocabulary",
       "subject": "meeting.status vocabulary",
-      "confidence": "certain",
-      "blocking": true,
+      "confidence": "prompt",
+      "blocking": false,
       "owner": "@msrezaie",
-      "action": "Do not edit the mirror. Check whether upstream docs-platform/sources/city-scrapers-core/constants.py changed; if the mirror is stale, re-sync it and update sources.json.",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.",
       "master": {
         "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": [
-          "cancelled",
-          "tentative",
-          "confirmed",
-          "passed"
-        ]
+        "value": null
       },
       "evidence": [
         {
-          "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
-          "value": [
-            "tentative",
-            "passed",
-            "cancelled"
-          ],
-          "missing": [
-            "confirmed"
-          ]
+          "ref": "data/scrapers/test_spider3_duplicates.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
         }
       ],
-      "fingerprint": "e2c9f2505e27c7e0"
+      "fingerprint": "ebb657a9539956aa"
     },
     {
-      "id": "classification-vocabulary::docs-platform/sources/city-scraper-project-tech-guide.md",
+      "id": "classification-vocabulary::data/scrapers/test_spider1.json",
       "claim": "classification-vocabulary",
       "subject": "meeting.classification vocabulary",
-      "confidence": "certain",
-      "blocking": true,
+      "confidence": "prompt",
+      "blocking": false,
       "owner": "@msrezaie",
-      "action": "Do not edit the mirror. Check whether upstream docs-platform/sources/city-scrapers-core/constants.py changed; if the mirror is stale, re-sync it and update sources.json.",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
       "master": {
         "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": [
-          "Advisory Committee",
-          "Board",
-          "City Council",
-          "Commission",
-          "Committee",
-          "Forum",
-          "Police Beat",
-          "Not classified"
-        ]
+        "value": null
       },
       "evidence": [
         {
-          "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
-          "value": [
-            "COUNCIL",
-            "UNCLASSIFIED"
-          ],
-          "extra": [
-            "COUNCIL",
-            "UNCLASSIFIED"
-          ]
+          "ref": "data/scrapers/test_spider1.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
         }
       ],
-      "fingerprint": "dcc71a2b070b5c50"
+      "fingerprint": "f17295b7d2e9fcc1"
     },
     {
       "id": "classification-vocabulary::data/scrapers/test_spider2.json",
       "claim": "classification-vocabulary",
       "subject": "meeting.classification vocabulary",
-      "confidence": "certain",
-      "blocking": true,
+      "confidence": "prompt",
+      "blocking": false,
       "owner": "@msrezaie",
-      "action": "Review data/scrapers/test_spider2.json against docs-platform/sources/city-scrapers-core/constants.py.",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.",
       "master": {
         "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": [
-          "Advisory Committee",
-          "Board",
-          "City Council",
-          "Commission",
-          "Committee",
-          "Forum",
-          "Police Beat",
-          "Not classified"
-        ]
+        "value": null
       },
       "evidence": [
         {
           "ref": "data/scrapers/test_spider2.json",
-          "value": [
-            "Co",
-            "Board"
-          ],
-          "extra": [
-            "co"
-          ]
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
         }
       ],
-      "fingerprint": "a70d62cb8c74d6c7"
+      "fingerprint": "1367b14b089acfa0"
+    },
+    {
+      "id": "classification-vocabulary::data/scrapers/test_spider3_duplicates.json",
+      "claim": "classification-vocabulary",
+      "subject": "meeting.classification vocabulary",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.",
+      "master": {
+        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "data/scrapers/test_spider3_duplicates.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
+        }
+      ],
+      "fingerprint": "46a7576cf4a47751"
+    },
+    {
+      "id": "start-timezone::data/scrapers/test_spider1.json",
+      "claim": "start-timezone",
+      "subject": "meeting.start / meeting.end timezone convention",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
+      "master": {
+        "ref": "docs-platform/sources/city-scrapers-development-guide.md",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "data/scrapers/test_spider1.json",
+          "value": null,
+          "note": "extractor pattern did not match - the source moved or was reworded"
+        }
+      ],
+      "fingerprint": "a94b4a082e3cb1a6"
+    },
+    {
+      "id": "stale-mirror::docs-platform/sources/city-scrapers-core/constants.py",
+      "claim": "stale-mirror",
+      "subject": "mirrored source freshness: docs-platform/sources/city-scrapers-core/constants.py",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Re-sync docs-platform/sources/city-scrapers-core/constants.py from its upstream origin and bump synced_at in sources.json.",
+      "master": {
+        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "docs-platform/sources/city-scrapers-core/constants.py",
+          "value": null,
+          "note": "snapshot from 2026-09-14 is older than 30 days - re-sync from origin"
+        }
+      ],
+      "fingerprint": "aef97043647721ea"
+    },
+    {
+      "id": "stale-mirror::docs-platform/sources/city-scrapers-development-guide.md",
+      "claim": "stale-mirror",
+      "subject": "mirrored source freshness: docs-platform/sources/city-scrapers-development-guide.md",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Re-sync docs-platform/sources/city-scrapers-development-guide.md from its upstream origin and bump synced_at in sources.json.",
+      "master": {
+        "ref": "docs-platform/sources/city-scrapers-development-guide.md",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "docs-platform/sources/city-scrapers-development-guide.md",
+          "value": null,
+          "note": "snapshot from 2026-09-12 is older than 90 days - re-sync from origin"
+        }
+      ],
+      "fingerprint": "14060e145ac6ac05"
+    },
+    {
+      "id": "stale-mirror::docs-platform/sources/meetings-viewer-technical-specification.md",
+      "claim": "stale-mirror",
+      "subject": "mirrored source freshness: docs-platform/sources/meetings-viewer-technical-specification.md",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Re-sync docs-platform/sources/meetings-viewer-technical-specification.md from its upstream origin and bump synced_at in sources.json.",
+      "master": {
+        "ref": "docs-platform/sources/meetings-viewer-technical-specification.md",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "docs-platform/sources/meetings-viewer-technical-specification.md",
+          "value": null,
+          "note": "snapshot from 2026-09-12 is older than 90 days - re-sync from origin"
+        }
+      ],
+      "fingerprint": "3780a433e34d75e5"
+    },
+    {
+      "id": "stale-mirror::docs-platform/sources/pdw-code-review-issues.mdx",
+      "claim": "stale-mirror",
+      "subject": "mirrored source freshness: docs-platform/sources/pdw-code-review-issues.mdx",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Re-sync docs-platform/sources/pdw-code-review-issues.mdx from its upstream origin and bump synced_at in sources.json.",
+      "master": {
+        "ref": "docs-platform/sources/pdw-code-review-issues.mdx",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "docs-platform/sources/pdw-code-review-issues.mdx",
+          "value": null,
+          "note": "snapshot from 2026-08-28 is older than 90 days - re-sync from origin"
+        }
+      ],
+      "fingerprint": "d55680beea6147cb"
+    },
+    {
+      "id": "stale-mirror::docs-platform/sources/skills/spider-review/SKILL.md",
+      "claim": "stale-mirror",
+      "subject": "mirrored source freshness: docs-platform/sources/skills/spider-review/SKILL.md",
+      "confidence": "prompt",
+      "blocking": false,
+      "owner": "@msrezaie",
+      "action": "Re-sync docs-platform/sources/skills/spider-review/SKILL.md from its upstream origin and bump synced_at in sources.json.",
+      "master": {
+        "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
+        "value": null
+      },
+      "evidence": [
+        {
+          "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
+          "value": null,
+          "note": "snapshot from 2026-09-12 is older than 90 days - re-sync from origin"
+        }
+      ],
+      "fingerprint": "1fb876b4363018c1"
     }
   ],
   "overlap": [
@@ -200,27 +285,27 @@
         },
         {
           "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
-          "status": "conflicts"
+          "status": "agrees"
         },
         {
           "ref": "docs-platform/sources/city-scrapers-development-guide.md",
-          "status": "conflicts"
+          "status": "agrees"
         },
         {
           "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
-          "status": "conflicts"
+          "status": "agrees"
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "agrees"
+          "status": "unreadable"
         },
         {
           "ref": "data/scrapers/test_spider2.json",
-          "status": "agrees"
+          "status": "unreadable"
         },
         {
           "ref": "data/scrapers/test_spider3_duplicates.json",
-          "status": "agrees"
+          "status": "unreadable"
         }
       ]
     },
@@ -239,7 +324,7 @@
         },
         {
           "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
-          "status": "conflicts"
+          "status": "agrees"
         },
         {
           "ref": "docs-platform/sources/city-scrapers-development-guide.md",
@@ -251,15 +336,15 @@
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "agrees"
+          "status": "unreadable"
         },
         {
           "ref": "data/scrapers/test_spider2.json",
-          "status": "conflicts"
+          "status": "unreadable"
         },
         {
           "ref": "data/scrapers/test_spider3_duplicates.json",
-          "status": "agrees"
+          "status": "unreadable"
         }
       ]
     },
@@ -282,7 +367,7 @@
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "agrees"
+          "status": "unreadable"
         }
       ]
     },

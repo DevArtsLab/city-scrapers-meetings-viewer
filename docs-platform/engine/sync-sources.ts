@@ -2,14 +2,14 @@
  * Manual mirror re-sync: re-fetch sources that have a fetchable origin and
  * update sources.json. Runs only when invoked - no schedule, no CI hook.
  *
- *   node docs-platform/engine/sync-sources.ts          (npm run docs:sync)
+ *   node docs-platform/engine/sync-sources.ts          (pnpm run docs:sync)
  *
  * Fetchable today means a github.com/.../blob/... URL, rewritten to its
  * raw.githubusercontent.com equivalent. Everything else - Google Docs,
  * rendered sites, mirrors with no URL - prints "manual" with the origin to
  * copy from. A successful fetch bumps synced_at whether or not the bytes
  * changed: it is a freshness claim, not a diff claim. Re-run
- * `npm run docs:drift` afterwards so findings reflect the new snapshots.
+ * `pnpm run docs:drift` afterwards so findings reflect the new snapshots.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -78,8 +78,8 @@ async function main() {
   writeFileSync(SOURCES_JSON, JSON.stringify(doc, null, 2) + "\n");
   console.log(
     changed
-      ? "\nwrote updates. Run `npm run docs:drift` to re-evaluate findings."
-      : "\nsynced_at bumped for fetched sources. `npm run docs:drift` if you want fresh findings."
+      ? "\nwrote updates. Run `pnpm run docs:drift` to re-evaluate findings."
+      : "\nsynced_at bumped for fetched sources. `pnpm run docs:drift` if you want fresh findings."
   );
 }
 

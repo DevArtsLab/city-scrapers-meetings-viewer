@@ -1,0 +1,4 @@
+^https?://localhost
+^https?://(api\.)?example\.gov
+^https?://source-url\.gov
+^http://ASP\.NET
