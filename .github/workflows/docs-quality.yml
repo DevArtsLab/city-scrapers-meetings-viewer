@@ -27,7 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - name: Enable corepack
+        run: corepack enable
 
       - uses: actions/setup-node@v4
         with:
@@ -42,7 +43,7 @@ jobs:
 
       - name: Start the app
         run: |
-          nohup pnpm exec next start -p 3000 > /tmp/next-server.log 2>&1 &
+          nohup pnpm run start -p 3000 > /tmp/next-server.log 2>&1 &
           for i in $(seq 1 60); do
             curl -sf http://localhost:3000/docs > /dev/null && break
             sleep 2
