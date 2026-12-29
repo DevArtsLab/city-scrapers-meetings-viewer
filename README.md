@@ -17,7 +17,7 @@ share one UI: local mode reads scraper output from disk; production mode
 ## Requirements
 
 - Node.js >=24.0.0 (`.nvmrc` pins 24)
-- pnpm 12 (`packageManager` pins 12.29.0; corepack auto-resolves)
+- pnpm 12 (`packageManager` pins 12.31.0; corepack auto-resolves)
 
 ## Setup
 
