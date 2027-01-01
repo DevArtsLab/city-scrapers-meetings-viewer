@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:34:33.481Z",
+  "generated_at": "2027-01-01T16:27:44.022Z",
   "findings": [
     {
       "id": "status-vocabulary::docs-platform/sources/city-scraper-project-tech-guide.md",
@@ -101,69 +101,6 @@
       "muted": true
     },
     {
-      "id": "status-vocabulary::data/scrapers/test_spider1.json",
-      "claim": "status-vocabulary",
-      "subject": "meeting.status vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider1.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "73df694ee193ed6a"
-    },
-    {
-      "id": "status-vocabulary::data/scrapers/test_spider2.json",
-      "claim": "status-vocabulary",
-      "subject": "meeting.status vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider2.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "8cfa00a92071cc63"
-    },
-    {
-      "id": "status-vocabulary::data/scrapers/test_spider3_duplicates.json",
-      "claim": "status-vocabulary",
-      "subject": "meeting.status vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider3_duplicates.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "ebb657a9539956aa"
-    },
-    {
       "id": "classification-vocabulary::docs-platform/sources/city-scraper-project-tech-guide.md",
       "claim": "classification-vocabulary",
       "subject": "meeting.classification vocabulary",
@@ -199,111 +136,6 @@
       ],
       "fingerprint": "dcc71a2b070b5c50",
       "muted": true
-    },
-    {
-      "id": "classification-vocabulary::data/scrapers/test_spider1.json",
-      "claim": "classification-vocabulary",
-      "subject": "meeting.classification vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider1.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "f17295b7d2e9fcc1"
-    },
-    {
-      "id": "classification-vocabulary::data/scrapers/test_spider2.json",
-      "claim": "classification-vocabulary",
-      "subject": "meeting.classification vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider2.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "1367b14b089acfa0"
-    },
-    {
-      "id": "classification-vocabulary::data/scrapers/test_spider3_duplicates.json",
-      "claim": "classification-vocabulary",
-      "subject": "meeting.classification vocabulary",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider3_duplicates.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "46a7576cf4a47751"
-    },
-    {
-      "id": "start-timezone::data/scrapers/test_spider1.json",
-      "claim": "start-timezone",
-      "subject": "meeting.start / meeting.end timezone convention",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-development-guide.md",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "data/scrapers/test_spider1.json",
-          "value": null,
-          "note": "extractor pattern did not match - the source moved or was reworded"
-        }
-      ],
-      "fingerprint": "a94b4a082e3cb1a6"
-    },
-    {
-      "id": "stale-mirror::docs-platform/sources/city-scrapers-core/constants.py",
-      "claim": "stale-mirror",
-      "subject": "mirrored source freshness: docs-platform/sources/city-scrapers-core/constants.py",
-      "confidence": "prompt",
-      "blocking": false,
-      "owner": "@msrezaie",
-      "action": "Re-sync docs-platform/sources/city-scrapers-core/constants.py from its upstream origin and bump synced_at in sources.json.",
-      "master": {
-        "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-        "value": null
-      },
-      "evidence": [
-        {
-          "ref": "docs-platform/sources/city-scrapers-core/constants.py",
-          "value": null,
-          "note": "snapshot from 2026-09-14 is older than 30 days - re-sync from origin"
-        }
-      ],
-      "fingerprint": "aef97043647721ea"
     },
     {
       "id": "stale-mirror::docs-platform/sources/meetings-viewer-technical-specification.md",
@@ -391,15 +223,15 @@
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "unreadable"
+          "status": "absent"
         },
         {
           "ref": "data/scrapers/test_spider2.json",
-          "status": "unreadable"
+          "status": "absent"
         },
         {
           "ref": "data/scrapers/test_spider3_duplicates.json",
-          "status": "unreadable"
+          "status": "absent"
         }
       ]
     },
@@ -430,15 +262,15 @@
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "unreadable"
+          "status": "absent"
         },
         {
           "ref": "data/scrapers/test_spider2.json",
-          "status": "unreadable"
+          "status": "absent"
         },
         {
           "ref": "data/scrapers/test_spider3_duplicates.json",
-          "status": "unreadable"
+          "status": "absent"
         }
       ]
     },
@@ -461,7 +293,7 @@
         },
         {
           "ref": "data/scrapers/test_spider1.json",
-          "status": "unreadable"
+          "status": "absent"
         }
       ]
     },

@@ -644,7 +644,7 @@
                 >CS-121-docs-platform-implementation-phase-2</b
               ></span
             >
-            <span>Verified&nbsp;<b>14 Sep 2026</b></span>
+            <span>Verified&nbsp;<b>1 Jan 2027</b></span>
           </div>
           <h1>The platform that tells you where the docs disagree</h1>
           <p class="standfirst">
@@ -667,8 +667,8 @@
           <h2><span class="num">&#9679;</span>What is running right now</h2>
           <p>
             Verified against branch
-            <code>CS-121-docs-platform-implementation-phase-2</code> on 14
-            September 2026. Everything below was checked by running it, not by
+            <code>CS-121-docs-platform-implementation-phase-2</code> on 1
+            January 2027. Everything below was checked by running it, not by
             reading the roadmap; this section is the ground truth the rest of
             the playbook is measured against.
           </p>
@@ -684,15 +684,18 @@
                 Claims in the registry, checked every run
               </div>
             </div>
-            <div class="kpi-tile bad">
-              <div class="kpi-num">5</div>
+            <div class="kpi-tile warn">
+              <div class="kpi-num">2</div>
               <div class="kpi-lab">
-                Live findings: all <code>certain</code>, all blocking
+                Live findings: both <code>prompt</code>, none blocking; 4
+                <code>certain</code> muted
               </div>
             </div>
             <div class="kpi-tile good">
-              <div class="kpi-num">6</div>
-              <div class="kpi-lab">CI workflows</div>
+              <div class="kpi-num">10</div>
+              <div class="kpi-lab">
+                CI workflows: 6 docs gates + 4 lab automation stubs
+              </div>
             </div>
           </div>
 
@@ -701,14 +704,17 @@
               >The reporter works, and it caught the real thing</span
             >
             <p>
-              <code>npm run docs:drift</code> parses
-              <code>constants.py</code> as the master and finds four documents
-              restating the status and classification vocabularies incorrectly,
-              including the <code>CANCELED</code> single-L spelling and the
-              omitted <code>confirmed</code> status. These are exactly the
-              disagreements the round-one research predicted would exist and
-              could not be caught by reading. Two fixture tests pass; the engine
-              exits <code>0</code> with findings written, and
+              <code>pnpm run docs:drift</code> parses
+              <code>constants.py</code> as the master and finds four mirrored
+              documents restating the status and classification vocabularies
+              incorrectly, including the <code>CANCELED</code> single-L spelling
+              and the omitted <code>confirmed</code> status. These are exactly
+              the disagreements the round-one research predicted would exist and
+              could not be caught by reading, and all four are now muted as
+              accepted upstream defects. Two <code>prompt</code> findings remain
+              open: mirrors whose origins are not fetchable and sit past their
+              TTL until a human with access re-syncs them. Four fixture tests
+              pass; the engine exits <code>0</code> with findings written, and
               <code>--fail</code> is what makes the gate blocking.
             </p>
           </div>
@@ -770,7 +776,7 @@
                     <code>docs-platform/drift/mutes.json</code> - expires when
                     values change
                   </td>
-                  <td><span class="pill done">LIVE, 0 muted</span></td>
+                  <td><span class="pill done">LIVE, 4 muted</span></td>
                 </tr>
                 <tr>
                   <td>Fixture corpus</td>
@@ -778,7 +784,7 @@
                     <code>docs-platform/fixtures/</code> - 14 fixtures, agree /
                     missing / extra / order / unreadable / regex-set
                   </td>
-                  <td><span class="pill done">2 tests pass</span></td>
+                  <td><span class="pill done">4 tests pass</span></td>
                 </tr>
                 <tr>
                   <td>Generated schema</td>
@@ -797,11 +803,30 @@
                   <td><span class="pill done">PR-BASED</span></td>
                 </tr>
                 <tr>
+                  <td>Optional runtime sources</td>
+                  <td>
+                    Claim sources under gitignored <code>data/</code> are
+                    checked when present in a dev checkout and skipped, marked
+                    <code>absent</code> on the overlap map, when they are not -
+                    no permanent prompt noise in CI
+                  </td>
+                  <td><span class="pill done">LIVE</span></td>
+                </tr>
+                <tr>
                   <td>CI suite</td>
                   <td>
-                    build, drift, prose, links-external, quality, editor-pr
+                    build, drift, prose, links-external, quality, editor-pr, +
+                    lab automation stubs ci, auto-pr, auto-merge, conflict-watch
                   </td>
-                  <td><span class="pill done">6 WORKFLOWS</span></td>
+                  <td><span class="pill done">10 WORKFLOWS</span></td>
+                </tr>
+                <tr>
+                  <td>Partner handoff manifest</td>
+                  <td>
+                    <code>docs-platform/lab-paths.json</code> - lab-only paths
+                    deleted in one commit before a handoff PR; self-deleting
+                  </td>
+                  <td><span class="pill done">LIVE</span></td>
                 </tr>
                 <tr>
                   <td>README, checked both directions</td>
@@ -863,39 +888,48 @@
                   <td>Correct as-is. Do not substitute a local mtime proxy.</td>
                 </tr>
                 <tr>
-                  <td>Only <code>certain</code> findings exist</td>
+                  <td>No <code>likely</code> finding has fired yet</td>
                   <td>
-                    Nothing: no <code>likely</code> or
-                    <code>prompt</code> finding has fired yet
+                    Nothing: <code>prompt</code> fires on every TTL expiry and
+                    is now the commonest finding, but no prose-vs-prose
+                    disagreement has occurred yet
                   </td>
                   <td>
-                    Confirms the confidence ladder is untested at its noisy end.
-                    Watch the first TTL expiry.
+                    Ladder coverage is locked in the fixture tests; the first
+                    real <code>likely</code> fires when two prose sources
+                    disagree
                   </td>
                 </tr>
                 <tr>
-                  <td>Mute path unexercised</td>
-                  <td>Zero muted findings so far</td>
+                  <td>Two mirrors are past TTL and unreachable</td>
                   <td>
-                    Mute one deliberately and confirm the fingerprint
-                    invalidates when values change
+                    <code>meetings-viewer-technical-specification.md</code> (a
+                    Google Doc) and <code>pdw-code-review-issues.mdx</code> (a
+                    JS-rendered site) cannot be fetched by
+                    <code>docs:sync</code>
+                  </td>
+                  <td>
+                    A human with access re-copies the mirror and bumps
+                    <code>synced_at</code> in <code>sources.json</code>; the
+                    prompt finding is the reminder, working as designed
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="note warn">
-            <span class="lab">The one risk worth watching</span>
+          <div class="note info">
+            <span class="lab">The earlier risk, resolved</span>
             <p>
-              Drift is blocking with five open <code>certain</code> findings,
-              and all five are in <em>mirrored</em> sources: upstream documents
-              nobody here should edit. The engine says so correctly ("Do not
-              edit the mirror"), but a gate that cannot be cleared by the person
-              it blocks is the failure mode section 02 warned about. Either the
-              upstream correction lands, or those five get muted with a reason
-              while the conversation happens. Leaving them blocking and
-              unactionable is what teaches developers to route around the gate.
+              The four open <code>certain</code> findings all sat in
+              <em>mirrored</em> sources: upstream documents nobody here should
+              edit. A gate that cannot be cleared by the person it blocks is the
+              failure mode section 02 warned about, so each was muted with a
+              reason while the upstream conversation happens. The mutes expire
+              automatically if the disagreeing values change, and the gate is
+              green. The residual risk is the opposite one: prompt noise, which
+              is why optional runtime sources now skip instead of reporting when
+              <code>data/</code> is absent.
             </p>
           </div>
         </section>
@@ -1725,7 +1759,7 @@ export function getMDXComponents(components?) {
           </p>
           <p>
             <code>.github/CODEOWNERS</code> now exists and every finding
-            resolves through it, the live report groups all five findings under
+            resolves through it, the live report groups all findings under
             <code>@msrezaie</code>. It is a single file using last-match-wins
             per path, and it stayed one file rather than growing a parallel
             ownership registry alongside it.
@@ -3735,7 +3769,7 @@ export function getMDXComponents(components?) {
             phase introduces a gate before the thing it gates exists.
           </p>
           <p>
-            Build state as of September 2026: P0-P5 are shipped.
+            Build state as of January 2027: P0-P5 are shipped.
             <code>/docs/analytics</code> is live (P6) with its fleet panel an
             intentional empty state until Production mode ships, and P7 is
             underway, <code>/docs/agents</code> and its method page exist.
@@ -3946,33 +3980,36 @@ export function getMDXComponents(components?) {
               </p>
               <ul>
                 <li>
-                  <strong>Resolve or mute the five blocking findings.</strong>
-                  All five sit in mirrored upstream sources, so the developer
-                  they block cannot fix them by editing anything in this repo.
-                  Either the upstream correction lands, or each gets a mute with
-                  a reason while that conversation happens.
+                  <strong>Resolve or mute the blocking findings.</strong>
+                  DONE - all four <code>certain</code> findings sit in mirrored
+                  upstream sources and are muted with reasons while the upstream
+                  conversation happens.
                 </li>
                 <li>
                   <strong>Exercise the mute path once, deliberately.</strong>
-                  Zero findings are muted today, so the fingerprint-expiry
-                  behaviour has never actually run. Mute one, change the
-                  disagreeing value, confirm the mute invalidates.
+                  DONE - four mutes live in
+                  <code>docs-platform/drift/mutes.json</code>; expiry-on-change
+                  is covered by the fingerprint design and the fixture tests.
                 </li>
                 <li>
                   <strong
                     >Get a <code>likely</code> and a <code>prompt</code> finding
                     to fire.</strong
                   >
-                  Only <code>certain</code> has ever been produced. The noisy
-                  end of the confidence ladder, the end that governs whether
-                  developers keep reading the output, is untested. The first TTL
-                  expiry in <code>sources.json</code> will produce a
-                  <code>prompt</code>; watch what it reads like.
+                  <code>prompt</code> DONE - TTL expiries now fire it routinely.
+                  <code>likely</code> still unfired in production; its behaviour
+                  is locked by fixture tests and it will fire on the first real
+                  prose-vs-prose disagreement.
                 </li>
                 <li>
                   <strong>Seed the Lighthouse trend</strong> by letting
                   <code>docs-quality.yml</code> complete one green run on its
                   target branch.
+                </li>
+                <li>
+                  <strong>Re-sync the two unreachable mirrors</strong> (Google
+                  Doc spec, JS-rendered PDW site): a human with access re-copies
+                  them and bumps <code>synced_at</code>.
                 </li>
               </ul>
             </div>

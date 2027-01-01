@@ -1,51 +1,11 @@
 # Docs drift report
 
-10 finding(s) across 11 claims (4 muted).
+2 finding(s) across 11 claims (4 muted).
 
 Standing view: [/docs/conflicts](/docs/conflicts). Machine-readable: [docs-platform/drift/findings.json](findings.json).
 
 ## @msrezaie
 
-- **meeting.status vocabulary** (prompt) `[73df694ee193ed6a]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider1.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.
-- **meeting.status vocabulary** (prompt) `[8cfa00a92071cc63]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider2.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.
-- **meeting.status vocabulary** (prompt) `[ebb657a9539956aa]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider3_duplicates.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.
-- **meeting.classification vocabulary** (prompt) `[f17295b7d2e9fcc1]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider1.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.
-- **meeting.classification vocabulary** (prompt) `[1367b14b089acfa0]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider2.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider2.json.
-- **meeting.classification vocabulary** (prompt) `[46a7576cf4a47751]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `data/scrapers/test_spider3_duplicates.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider3_duplicates.json.
-- **meeting.start / meeting.end timezone convention** (prompt) `[a94b4a082e3cb1a6]`
-  - master: `docs-platform/sources/city-scrapers-development-guide.md` = null
-  - source: `data/scrapers/test_spider1.json` = null
-    - extractor pattern did not match - the source moved or was reworded
-  - action: Check the extractor pattern in docs-platform/drift/claims.ts against data/scrapers/test_spider1.json.
-- **mirrored source freshness: docs-platform/sources/city-scrapers-core/constants.py** (prompt) `[aef97043647721ea]`
-  - master: `docs-platform/sources/city-scrapers-core/constants.py` = null
-  - source: `docs-platform/sources/city-scrapers-core/constants.py` = null
-    - snapshot from 2026-09-14 is older than 30 days - re-sync from origin
-  - action: Re-sync docs-platform/sources/city-scrapers-core/constants.py from its upstream origin and bump synced_at in sources.json.
 - **mirrored source freshness: docs-platform/sources/meetings-viewer-technical-specification.md** (prompt) `[3780a433e34d75e5]`
   - master: `docs-platform/sources/meetings-viewer-technical-specification.md` = null
   - source: `docs-platform/sources/meetings-viewer-technical-specification.md` = null

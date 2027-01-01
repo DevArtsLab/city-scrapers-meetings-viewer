@@ -63,6 +63,10 @@ export interface SourceSpec {
    *  ("e.g. X, Y") can still conflict via unknown tokens but are never
    *  flagged for missing items. */
   exhaustive?: boolean;
+  /** Source exists only in some checkouts (gitignored runtime data, local
+   *  spider output). Absent file -> skipped, not a prompt finding; when
+   *  present it is checked normally. */
+  optional?: boolean;
   extract: ExtractSpec;
 }
 

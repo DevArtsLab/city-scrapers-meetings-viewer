@@ -81,6 +81,15 @@ function makeFinding(
   return { ...f, fingerprint: fingerprint(f) };
 }
 
+/**
+ * Optional sources live only in some checkouts (e.g. gitignored runtime data
+ * under data/). An absent optional source is skipped and reported as such on
+ * the overlap map; a present one is checked like any other source.
+ */
+function absentOptional(src: SourceSpec): boolean {
+  return src.optional === true && !existsSync(resolve(ROOT, src.ref));
+}
+
 function unreadable(claim: Claim, src: SourceSpec): Finding {
   const f: Omit<Finding, "fingerprint"> = {
     id: `${claim.id}::${src.ref}`,
@@ -123,6 +132,10 @@ function checkVocabulary(claim: Extract<Claim, { kind: "vocabulary" }>): {
   statuses.set(claim.master.ref, "master");
 
   for (const src of claim.assertedBy) {
+    if (absentOptional(src)) {
+      statuses.set(src.ref, "absent");
+      continue;
+    }
     const res = extract(src.extract, src.ref);
     if (!res || !res.tokens) {
       findings.push(unreadable(claim, src));
@@ -196,6 +209,10 @@ function checkProposition(claim: Extract<Claim, { kind: "proposition" }>): {
   statuses.set(claim.master.ref, "master");
 
   for (const src of claim.assertedBy) {
+    if (absentOptional(src)) {
+      statuses.set(src.ref, "absent");
+      continue;
+    }
     const res = extract(src.extract, src.ref);
     if (!res || res.choice === undefined) {
       findings.push(unreadable(claim, src));
@@ -261,6 +278,10 @@ function checkRepoPaths(claim: Extract<Claim, { kind: "repo-paths" }>): {
   statuses.set("(repo working tree)", "master");
 
   for (const src of claim.assertedBy) {
+    if (absentOptional(src)) {
+      statuses.set(src.ref, "absent");
+      continue;
+    }
     const res = extract(src.extract, src.ref);
     if (!res || !res.tokens) {
       findings.push(unreadable(claim, src));
