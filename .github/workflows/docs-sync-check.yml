@@ -1,0 +1,27 @@
+name: docs-sync-check
+
+# Weekly read-only diff of fetchable upstream mirrors against the local
+# copies under docs-platform/sources/. A mirror changes only via an explicit
+# `pnpm docs:sync`; this workflow reminds reviewers when upstream moved.
+# No TTL, no expiry: the diff itself is the signal.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Diff upstream mirrors
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON docs-platform/engine/sync-sources.ts --check

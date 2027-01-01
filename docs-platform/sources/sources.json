@@ -1,5 +1,5 @@
 {
-  "$comment": "Provenance for sources mirrored into docs-platform/sources/. A mirrored file is a byte-faithful snapshot of an upstream artifact; when synced_at + ttl_days has passed, the drift check emits a `prompt`-confidence finding instead of silently trusting a stale copy.",
+  "$comment": "Provenance for sources mirrored into docs-platform/sources/. A mirrored file is a byte-faithful snapshot of an upstream artifact. synced_at is the last verification date and revision the upstream version when the origin exposes one; nothing expires - a mirror changes only through an explicit docs:sync, and the drift check reads whatever snapshot is present.",
   "sources": [
     {
       "ref": "docs-platform/sources/city-scrapers-core/constants.py",
@@ -7,47 +7,41 @@
       "origin_path": "city_scrapers_core/constants.py",
       "url": "https://github.com/City-Bureau/city-scrapers-core/blob/main/city_scrapers_core/constants.py",
       "synced_at": "2027-01-01",
-      "ttl_days": 30
+      "revision": "1dfd2f13562a9952f59f223681a5f90aa0c89c65"
     },
     {
       "ref": "docs-platform/sources/city-scrapers-development-guide.md",
       "origin": "Code The Dream (Google Docs)",
       "url": "https://docs.google.com/document/d/1EW1WqadB_EJig3qAiQkZgOUserl17OmSJST1TcFC5vQ",
-      "synced_at": "2026-12-29",
-      "ttl_days": 90
+      "synced_at": "2026-12-29"
     },
     {
       "ref": "docs-platform/sources/meetings-viewer-technical-specification.md",
       "origin": "Code The Dream (Google Docs)",
       "url": "https://docs.google.com/document/d/1svsB02_nHnnHXde1Y_20vboPY-x9XjRWy9mqJg5dvNQ",
-      "synced_at": "2026-09-12",
-      "ttl_days": 90
+      "synced_at": "2026-09-12"
     },
     {
       "ref": "docs-platform/sources/scrapy-project-resources.md",
       "origin": "Code The Dream (Google Docs)",
       "url": "https://docs.google.com/document/d/1Z4ra_qSWn4TtCOBFoA1kZNdDefuKNjr2PKs8q2nJQko",
-      "synced_at": "2026-12-17",
-      "ttl_days": 180
+      "synced_at": "2026-12-17"
     },
     {
       "ref": "docs-platform/sources/city-scraper-project-tech-guide.md",
       "origin": "City Bureau / Documenters Network",
-      "synced_at": "2026-12-29",
-      "ttl_days": 90
+      "synced_at": "2026-12-29"
     },
     {
       "ref": "docs-platform/sources/pdw-code-review-issues.mdx",
       "origin": "Public Data Works",
       "url": "https://docs.pdw.co/city-scrapers-overview-of-reviews",
-      "synced_at": "2026-08-28",
-      "ttl_days": 90
+      "synced_at": "2026-08-28"
     },
     {
       "ref": "docs-platform/sources/skills/spider-review/SKILL.md",
       "origin": "Public Data Works (mirrored agent skill)",
-      "synced_at": "2026-12-29",
-      "ttl_days": 90
+      "synced_at": "2026-12-29"
     }
   ]
 }

@@ -309,38 +309,24 @@ function checkRepoPaths(claim: Extract<Claim, { kind: "repo-paths" }>): {
   return { findings, statuses };
 }
 
-/** Mirrors past their TTL produce prompt findings - never block. */
-export function checkMirrorFreshness(): Finding[] {
+/**
+ * Provenance for mirrored sources, for the report footer. Nothing expires:
+ * synced_at records the last verification and revision the upstream version
+ * when the origin exposes one. A mirror changes only through an explicit
+ * docs:sync run; whatever snapshot is present is what claims are checked
+ * against.
+ */
+export function mirrorStatus(): {
+  ref: string;
+  synced_at: string;
+  revision?: string;
+}[] {
   const p = resolve(ROOT, "docs-platform/sources/sources.json");
   try {
     const { sources } = JSON.parse(readFileSync(p, "utf8")) as {
-      sources: { ref: string; synced_at: string; ttl_days: number }[];
+      sources: { ref: string; synced_at: string; revision?: string }[];
     };
-    const now = Date.now();
-    return sources
-      .filter(
-        (s) => now > new Date(s.synced_at).getTime() + s.ttl_days * 86_400_000
-      )
-      .map((s) => {
-        const f: Omit<Finding, "fingerprint"> = {
-          id: `stale-mirror::${s.ref}`,
-          claim: "stale-mirror",
-          subject: `mirrored source freshness: ${s.ref}`,
-          confidence: "prompt" as const,
-          blocking: false,
-          owner: ownerOf(s.ref),
-          action: `Re-sync ${s.ref} from its upstream origin and bump synced_at in sources.json.`,
-          master: { ref: s.ref, value: null },
-          evidence: [
-            {
-              ref: s.ref,
-              value: null,
-              note: `snapshot from ${s.synced_at} is older than ${s.ttl_days} days - re-sync from origin`,
-            },
-          ],
-        };
-        return { ...f, fingerprint: fingerprint(f) };
-      });
+    return sources;
   } catch {
     return [];
   }

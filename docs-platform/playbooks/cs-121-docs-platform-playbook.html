@@ -684,11 +684,10 @@
                 Claims in the registry, checked every run
               </div>
             </div>
-            <div class="kpi-tile warn">
-              <div class="kpi-num">2</div>
+            <div class="kpi-tile good">
+              <div class="kpi-num">0</div>
               <div class="kpi-lab">
-                Live findings: both <code>prompt</code>, none blocking; 4
-                <code>certain</code> muted
+                Open findings - gate green; 4 <code>certain</code> muted
               </div>
             </div>
             <div class="kpi-tile good">
@@ -711,11 +710,11 @@
               and the omitted <code>confirmed</code> status. These are exactly
               the disagreements the round-one research predicted would exist and
               could not be caught by reading, and all four are now muted as
-              accepted upstream defects. Two <code>prompt</code> findings remain
-              open: mirrors whose origins are not fetchable and sit past their
-              TTL until a human with access re-syncs them. Four fixture tests
-              pass; the engine exits <code>0</code> with findings written, and
-              <code>--fail</code> is what makes the gate blocking.
+              accepted upstream defects. No open findings remain; the gate is
+              green. Four fixture tests pass; the engine exits
+              <code>0</code> with findings written to the gitignored
+              <code>drift/out/</code> directory, and <code>--fail</code> is what
+              makes the gate blocking.
             </p>
           </div>
 
@@ -747,10 +746,11 @@
                   <td><span class="pill done">11 claims</span></td>
                 </tr>
                 <tr>
-                  <td>Source provenance + TTL</td>
+                  <td>Source provenance, versioned</td>
                   <td>
                     <code>docs-platform/sources/sources.json</code> - 7 mirrored
-                    sources, 30-180 day TTLs
+                    sources, <code>synced_at</code> + upstream
+                    <code>revision</code> where fetchable; nothing expires
                   </td>
                   <td><span class="pill done">LIVE</span></td>
                 </tr>
@@ -764,9 +764,11 @@
                 <tr>
                   <td>Three outputs from one record</td>
                   <td>
-                    <code>findings.json</code>, <code>report.md</code>,
-                    <code>/docs/conflicts</code> via
-                    <code>&lt;ConflictPanel&gt;</code>
+                    <code>drift/out/findings.json</code>,
+                    <code>drift/out/report.md</code>,
+                    <code>/docs/internal/conflicts</code> via
+                    <code>&lt;ConflictPanel&gt;</code> - out/ is gitignored,
+                    findings are dev/CI records, never committed
                   </td>
                   <td><span class="pill done">ALL THREE</span></td>
                 </tr>
@@ -890,9 +892,8 @@
                 <tr>
                   <td>No <code>likely</code> finding has fired yet</td>
                   <td>
-                    Nothing: <code>prompt</code> fires on every TTL expiry and
-                    is now the commonest finding, but no prose-vs-prose
-                    disagreement has occurred yet
+                    Nothing: no prose-vs-prose disagreement has occurred yet;
+                    <code>prompt</code> now fires only on unreadable sources
                   </td>
                   <td>
                     Ladder coverage is locked in the fixture tests; the first
@@ -901,7 +902,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>Two mirrors are past TTL and unreachable</td>
+                  <td>Two mirrors have no fetchable origin</td>
                   <td>
                     <code>meetings-viewer-technical-specification.md</code> (a
                     Google Doc) and <code>pdw-code-review-issues.mdx</code> (a
@@ -909,9 +910,8 @@
                     <code>docs:sync</code>
                   </td>
                   <td>
-                    A human with access re-copies the mirror and bumps
-                    <code>synced_at</code> in <code>sources.json</code>; the
-                    prompt finding is the reminder, working as designed
+                    Re-copied by hand when upstream moves; the versioned
+                    snapshot model means no clock is ticking on them
                   </td>
                 </tr>
               </tbody>
@@ -927,9 +927,10 @@
               failure mode section 02 warned about, so each was muted with a
               reason while the upstream conversation happens. The mutes expire
               automatically if the disagreeing values change, and the gate is
-              green. The residual risk is the opposite one: prompt noise, which
-              is why optional runtime sources now skip instead of reporting when
-              <code>data/</code> is absent.
+              green. The residual risk is the opposite one: noise, which is why
+              findings now write to gitignored <code>drift/out/</code> instead
+              of committed files, and optional runtime sources skip instead of
+              reporting when <code>data/</code> is absent.
             </p>
           </div>
         </section>
@@ -1693,11 +1694,11 @@ export function getMDXComponents(components?) {
                   <td>A document owned by another org</td>
                   <td><span class="pill cut">Barely</span></td>
                   <td>
-                    Reachability and a freshness clock only. No content
+                    Reachability and versioned provenance only. No content
                     comparison is possible without a machine-readable source. A
-                    page that restates one's substance carries a provenance line
-                    and a short freshness clock, asking the owning team for a
-                    named contact is a courtesy, not a gate.
+                    page that restates one's substance carries a provenance
+                    line; asking the owning team for a named contact is a
+                    courtesy, not a gate.
                   </td>
                 </tr>
               </tbody>
@@ -1707,11 +1708,12 @@ export function getMDXComponents(components?) {
             <span class="lab">Confidence must be visible, not implied</span>
             <p>
               A reported conflict between a page and executable code is a
-              near-certain defect. A reported staleness on an external document
-              is a <em>prompt to go ask someone</em>, and may be a false alarm.
-              If the reporter presents both with the same weight, developers
-              learn to ignore it, the single most likely way this feature fails.
-              Every finding carries its class and its confidence.
+              near-certain defect. A source the checker cannot read, or an
+              upstream that moved without a re-sync, is a
+              <em>prompt to go ask someone</em>, and may be a false alarm. If
+              the reporter presents both with the same weight, developers learn
+              to ignore it, the single most likely way this feature fails. Every
+              finding carries its class and its confidence.
             </p>
           </div>
 
@@ -2330,7 +2332,7 @@ export function getMDXComponents(components?) {
                 fill="currentColor"
                 opacity=".5"
               >
-                dashed = no content comparison possible, freshness clock only
+                dashed = no content comparison possible, provenance only
               </text>
             </svg>
             <div class="diagram-caption">
@@ -2397,7 +2399,7 @@ export function getMDXComponents(components?) {
                 </tr>
                 <tr>
                   <td><span class="pill new">prompt</span></td>
-                  <td>An external source is stale or unreachable</td>
+                  <td>A source is unreadable or unreachable</td>
                   <td>
                     Dashboard row and a periodic digest only. Never touches a
                     PR.
@@ -3275,9 +3277,9 @@ export function getMDXComponents(components?) {
                 shipping</strong
               >
               (section 8's flagged, not-scoped-here app feature). Until then,
-              <code>/docs/analytics</code>'s fleet panel ships as an honest
-              empty state, "waiting on Production mode," not a fabricated local
-              number.
+              <code>/docs/internal/analytics</code>'s fleet panel ships as an
+              honest empty state, "waiting on Production mode," not a fabricated
+              local number.
             </li>
             <li>
               <strong
@@ -3427,12 +3429,12 @@ export function getMDXComponents(components?) {
 
           <h3>Where this lives</h3>
           <p>
-            A new nav entry, <code>/docs/analytics</code>, in its own sidebar
-            group, not folded into the two-doors home, and not hidden: a short
-            callout at the top states plainly who it's for ("team leads and
-            senior developers tracking fleet health, not needed for day-to-day
-            scraper QA") so apprentices aren't left wondering why a page full of
-            counts doesn't apply to them.
+            A new nav entry, <code>/docs/internal/analytics</code>, in its own
+            sidebar group, not folded into the two-doors home, and not hidden: a
+            short callout at the top states plainly who it's for ("team leads
+            and senior developers tracking fleet health, not needed for
+            day-to-day scraper QA") so apprentices aren't left wondering why a
+            page full of counts doesn't apply to them.
           </p>
         </section>
 
@@ -3770,9 +3772,9 @@ export function getMDXComponents(components?) {
           </p>
           <p>
             Build state as of January 2027: P0-P5 are shipped.
-            <code>/docs/analytics</code> is live (P6) with its fleet panel an
-            intentional empty state until Production mode ships, and P7 is
-            underway, <code>/docs/agents</code> and its method page exist.
+            <code>/docs/internal/analytics</code> is live (P6) with its fleet
+            panel an intentional empty state until Production mode ships, and P7
+            is underway, <code>/docs/agents</code> and its method page exist.
             Beyond the phase plan, the README is now a checked document: slimmed
             to an entry point, asserted against the same masters, and scanned by
             the link checker.
@@ -3834,7 +3836,8 @@ export function getMDXComponents(components?) {
                 <span class="pill done">SHIPPED</span> the engine, claim
                 registry, fixture corpus, <code>CODEOWNERS</code> routing,
                 <code>docs-drift.yml</code>, and the
-                <code>/docs/conflicts</code> dashboard are all in the repo.
+                <code>/docs/internal/conflicts</code> dashboard are all in the
+                repo.
               </p>
               <ol>
                 <li>
@@ -3944,14 +3947,15 @@ export function getMDXComponents(components?) {
               <h3 style="margin-top: 0">Fleet &amp; performance view</h3>
               <p>
                 <span class="pill change">PARTIAL</span>
-                <code>/docs/analytics</code> is live with the Lighthouse trend
-                component and the conflict dashboard from 02.4 as a standing
-                view rather than a per-PR notification. The fleet-health panel
-                renders an honest empty state until Production mode supplies a
-                real <code>manifest.json</code>. The trend chart is wired but
-                its <code>history.json</code> is still <code>points: []</code> -
-                no CI run has appended a score yet, so it seeds itself on the
-                first green build of <code>docs-quality.yml</code>.
+                <code>/docs/internal/analytics</code> is live with the
+                Lighthouse trend component and the conflict dashboard from 02.4
+                as a standing view rather than a per-PR notification. The
+                fleet-health panel renders an honest empty state until
+                Production mode supplies a real <code>manifest.json</code>. The
+                trend chart is wired but its <code>history.json</code> is still
+                <code>points: []</code> - no CI run has appended a score yet, so
+                it seeds itself on the first green build of
+                <code>docs-quality.yml</code>.
               </p>
             </div>
           </div>
@@ -3996,10 +4000,10 @@ export function getMDXComponents(components?) {
                     >Get a <code>likely</code> and a <code>prompt</code> finding
                     to fire.</strong
                   >
-                  <code>prompt</code> DONE - TTL expiries now fire it routinely.
-                  <code>likely</code> still unfired in production; its behaviour
-                  is locked by fixture tests and it will fire on the first real
-                  prose-vs-prose disagreement.
+                  <code>prompt</code> DONE - it fires when a source cannot be
+                  read. <code>likely</code> still unfired in production; its
+                  behaviour is locked by fixture tests and it will fire on the
+                  first real prose-vs-prose disagreement.
                 </li>
                 <li>
                   <strong>Seed the Lighthouse trend</strong> by letting
@@ -4096,7 +4100,7 @@ export function getMDXComponents(components?) {
               Recommendation: PR comment in P2, dashboard deferred to P6.
               <span class="pill done">RESOLVED</span> both shipped: the PR
               comment via <code>docs-drift.yml</code>, and
-              <code>/docs/conflicts</code> as the standing view.
+              <code>/docs/internal/conflicts</code> as the standing view.
             </li>
             <li>
               <strong>What is the fixture corpus, concretely?</strong>
@@ -4224,11 +4228,12 @@ export function getMDXComponents(components?) {
           </ul>
           <p>
             Recommendation: the escalation ladder, plus one platform-side
-            change, an <em>ageing</em> signal on <code>/docs/conflicts</code> so
-            an unsettled finding gets louder with time rather than becoming
-            furniture. The platform's job is to make inaction visible, never to
-            pick a winner: a tool that silently resolves a content dispute
-            teaches the program to trust it less, not more.
+            change, an <em>ageing</em> signal on
+            <code>/docs/internal/conflicts</code> so an unsettled finding gets
+            louder with time rather than becoming furniture. The platform's job
+            is to make inaction visible, never to pick a winner: a tool that
+            silently resolves a content dispute teaches the program to trust it
+            less, not more.
           </p>
 
           <h3>Source-of-truth consolidation</h3>
@@ -4250,8 +4255,9 @@ export function getMDXComponents(components?) {
               <strong>Master-per-fact, link-not-duplicate.</strong> Every fact
               keeps exactly one master; everything else links to it or renders
               from it. This is already the de facto policy,
-              <code>sources.json</code> names origins and TTLs, and the claim
-              registry names a master for every checked fact.
+              <code>sources.json</code> names origins, verification dates, and
+              upstream revisions, and the claim registry names a master for
+              every checked fact.
             </li>
             <li>
               <strong>Hybrid.</strong> Consolidate only enumerable facts

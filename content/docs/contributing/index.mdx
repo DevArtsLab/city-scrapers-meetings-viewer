@@ -32,7 +32,7 @@ Three things to know about how it works:
 - **In GitHub mode, saves go through a PR.** The editor works on
   `keystatic/*` branches; on first save a GitHub Action opens a PR against
   the default branch automatically. The PR gets the normal review and
-  [drift check](/docs/conflicts) before merge - editor commits never land on
+  [drift check](/docs/internal/conflicts) before merge - editor commits never land on
   the default branch directly.
 - **Component-importing pages are prose-editable only.** Pages using live
   components - `<RepoScope>`, `<SchemaTable>`, `<Steps>`, `<RubricReport>` -
@@ -116,7 +116,7 @@ The dev server starts at [http://localhost:3000](http://localhost:3000).
 ### Docs commands
 
 ```bash
-pnpm run docs:drift        # rewrite findings.json + report.md
+pnpm run docs:drift        # rewrite drift/out/findings.json + report.md (gitignored)
 pnpm run docs:drift:check  # same, exiting 1 on blocking findings
 pnpm run docs:drift:test   # fixture-corpus recall/precision test
 pnpm run docs:schema       # regenerate docs-platform/generated/meeting-schema.json
@@ -136,6 +136,6 @@ pnpm run docs:sync         # re-sync mirrored upstream sources
   If you're changing documentation that describes code behavior (e.g. the schema
   fields, the `end` default, the duplicate detection algorithm), make sure the
   docs match the code. The drift check will flag disagreements - see
-  [/docs/conflicts](/docs/conflicts) for the standing view - but it's faster to
-  get it right in the PR.
+  [/docs/internal/conflicts](/docs/internal/conflicts) for the standing view -
+  but it's faster to get it right in the PR.
 </Callout>

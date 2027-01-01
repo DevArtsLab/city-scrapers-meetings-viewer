@@ -12,6 +12,9 @@ next-env.d.ts
 # runtime data
 data/
 
+# generated drift output
+docs-platform/drift/out/
+
 # os
 .DS_Store
 

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -9,7 +11,6 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-import report from "@/docs-platform/drift/findings.json";
 
 interface Evidence {
   ref: string;
@@ -47,19 +48,35 @@ function formatValue(value: unknown): string {
 /**
  * Standing view of the drift report - renders the same findings.json record
  * that PR comments and agents read, so all three surfaces never disagree.
- * Server component: reads the committed JSON at build time.
+ * Server component: reads the gitignored runtime record at build time. When
+ * the file is absent (a checkout that has not run docs:drift, or a deploy)
+ * the page shows the empty state rather than stale or fabricated data.
  */
+function loadReport(): {
+  generated_at: string | null;
+  findings: (Finding & { muted?: boolean })[];
+} {
+  try {
+    const p = resolve(process.cwd(), "docs-platform/drift/out/findings.json");
+    if (!existsSync(p)) return { generated_at: null, findings: [] };
+    return JSON.parse(readFileSync(p, "utf8"));
+  } catch {
+    return { generated_at: null, findings: [] };
+  }
+}
+
 export function ConflictPanel() {
+  const report = loadReport();
   // findings.json carries muted entries inside `findings` with `muted: true`
   // - the active list is what the report renders as open findings.
-  const all = report.findings as (Finding & { muted?: boolean })[];
-  const findings = all.filter((f) => !f.muted);
-  const muted = all.filter((f) => f.muted);
+  const findings = report.findings.filter((f) => !f.muted);
+  const muted = report.findings.filter((f) => f.muted);
 
   if (findings.length === 0 && muted.length === 0) {
     return (
       <Alert severity="success" sx={{ my: 2 }}>
-        No drift findings. Every documented claim agrees with its master source.
+        No drift findings on record. Run <code>pnpm run docs:drift</code> to
+        generate docs-platform/drift/out/findings.json.
       </Alert>
     );
   }
@@ -75,12 +92,13 @@ export function ConflictPanel() {
     <Box sx={{ my: 2 }}>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         {findings.length} open finding(s)
-        {muted.length > 0 ? `, ${muted.length} muted` : ""} - generated{" "}
-        {new Date(report.generated_at).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        })}
+        {muted.length > 0 ? `, ${muted.length} muted` : ""}
+        {report.generated_at
+          ? ` - generated ${new Date(report.generated_at).toLocaleDateString(
+              "en-US",
+              { year: "numeric", month: "short", day: "numeric" }
+            )}`
+          : ""}
         .
       </Typography>
       {[...byOwner.entries()].map(([owner, ownerFindings]) => (
