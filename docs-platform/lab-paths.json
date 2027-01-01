@@ -2,11 +2,9 @@
   "$comment": "Lab-owned development-automation paths, excluded from the partner handoff. These files drive the lab PR/review/fleet toolchain and are not part of the application or its docs platform. The handoff branch deletes every lab_paths entry in a single commit before the handoff PR opens. Any new lab-automation file must be registered here at creation time. This manifest deletes itself at handoff.",
   "lab_paths": [
     ".github/CODEOWNERS",
-    ".github/scripts/classify-dep-pr.sh",
     ".github/workflows/auto-merge-on-approve.yml",
     ".github/workflows/auto-pr.yml",
     ".github/workflows/conflict-watch.yml",
-    ".github/workflows/fleet-sync.yml",
     ".repo-hygiene",
     ".agents/",
     ".log/",
@@ -19,5 +17,5 @@
     "figjam/"
   ],
   "$comment_review": "review_at_handoff items are agent-tool shims and design artifacts: decide per partner tooling whether they ship or get deleted with the lab paths.",
-  "$comment_tooling": "Self-containment rule: this file is repo-owned data, not a managed artifact. The handoff tool that consumes it lives in one place and parses tolerantly; schema or logic changes never ship to repos as rollout PRs, and this file is never registered in fleet-sync or any per-repo automation."
+  "$comment_tooling": "Self-containment rule: this file is repo-owned data, not a managed artifact. The handoff tool that consumes it lives in one place and parses tolerantly; schema or logic changes never ship to repos as rollout PRs, and this file is never registered in the stub-seeder or any per-repo automation."
 }
