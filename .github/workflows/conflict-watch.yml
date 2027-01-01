@@ -15,4 +15,4 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-    uses: DevArtsLab/tool-pr-automation/.github/workflows/conflict-watch.yml@v1-canary
+    uses: DevArtsLab/tool-pr-automation/.github/workflows/conflict-watch.yml@v1

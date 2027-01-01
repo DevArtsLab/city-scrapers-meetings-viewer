@@ -15,6 +15,6 @@ permissions:
 
 jobs:
   open-pr:
-    uses: DevArtsLab/tool-pr-automation/.github/workflows/auto-pr.yml@v1-canary
+    uses: DevArtsLab/tool-pr-automation/.github/workflows/auto-pr.yml@v1
     secrets:
       LAB_AUTOMATION_PRIVATE_KEY: ${{ secrets.LAB_AUTOMATION_PRIVATE_KEY }}
