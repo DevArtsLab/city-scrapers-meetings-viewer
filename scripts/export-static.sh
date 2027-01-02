@@ -9,6 +9,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+OUT_DIR="${1:-out}"
+if [ "$OUT_DIR" = "out" ] && [ "$(git branch --show-current)" != "main" ]; then
+  echo "refusing: out/ is the prod export and builds wipe it; run on main (or a main worktree), or use: $0 out-dev" >&2
+  exit 1
+fi
+
 STASH=".export-stash"
 declare -a MOVED=()
 STASHED=0
@@ -32,7 +38,7 @@ move "app/(keystatic)"
 move "proxy.ts"
 ls data/scrapers/*.json >/dev/null 2>&1 || move "app/(viewer)/scrapers/[spider]"
 
-NEXT_STATIC_EXPORT=1 pnpm build
+NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://viewer.devartslab.com}" NEXT_STATIC_EXPORT=1 pnpm build
 
 OUT_DIR="${1:-out}"
 if [ "$OUT_DIR" != "out" ]; then rm -rf "$OUT_DIR" && mv out "$OUT_DIR"; fi
