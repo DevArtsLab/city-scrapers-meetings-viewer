@@ -114,7 +114,7 @@ export const DOC_LINKS: DocLinkGroup[] = [
       },
       {
         label: "RFC 5545 (iCalendar)",
-        url: "https://www.ietf.org/rfc/rfc5545.txt",
+        url: "https://www.rfc-editor.org/rfc/rfc5545.txt",
         note: "The spec iCalendar-type scrapers parse",
       },
       {
