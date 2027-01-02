@@ -108,6 +108,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "status" },
       },
       {
@@ -115,6 +116,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "status" },
       },
       {
@@ -122,6 +124,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "status" },
       },
     ],
@@ -186,6 +189,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "classification" },
       },
       {
@@ -193,6 +197,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "classification" },
       },
       {
@@ -200,6 +205,7 @@ export const claims: Claim[] = [
         class: "structured",
         form: "values",
         exhaustive: false,
+        optional: true,
         extract: { type: "json-field", field: "classification" },
       },
     ],
@@ -240,6 +246,7 @@ export const claims: Claim[] = [
       {
         ref: "data/scrapers/test_spider1.json",
         class: "structured",
+        optional: true,
         extract: { type: "datetime-tz", pattern: '"start":\\s*"([^"]+)"' },
       },
     ],

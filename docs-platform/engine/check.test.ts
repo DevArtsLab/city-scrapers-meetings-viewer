@@ -73,6 +73,12 @@ const fixtureClaims: Claim[] = [
         class: "structured",
         extract: { type: "json-field", field: "status" },
       },
+      {
+        ref: `${F}/fixture-runtime-absent.json`,
+        class: "structured",
+        optional: true,
+        extract: { type: "json-field", field: "status" },
+      },
     ],
   },
   {
@@ -222,4 +228,27 @@ test("finding details are actionable", () => {
   assert.ok(missing?.evidence[0].missing?.includes("confirmed"));
   const extra = findings.find((f) => f.id.includes("fixture-doc-extra.mdx"));
   assert.ok(extra?.evidence[0].extra?.includes("postponed"));
+});
+
+test("absent optional sources are skipped, not reported", () => {
+  const { findings, overlap } = evaluateClaims(fixtureClaims);
+  assert.ok(
+    !findings.some((f) => f.id.includes("fixture-runtime-absent.json")),
+    "absent optional source must not produce a finding"
+  );
+  const vocab = overlap.find((o) => o.claim === "fixture-status-vocab");
+  assert.equal(
+    vocab?.restated.find((r) => r.ref.includes("fixture-runtime-absent.json"))
+      ?.status,
+    "absent"
+  );
+});
+
+test("non-executable masters produce likely findings that never block", () => {
+  const { findings } = evaluateClaims(fixtureClaims);
+  for (const id of ["fixture-link-order", "fixture-tz"]) {
+    const f = findings.find((x) => x.claim === id);
+    assert.equal(f?.confidence, "likely", `${id} should be likely`);
+    assert.equal(f?.blocking, false, `${id} must not block`);
+  }
 });

@@ -4,6 +4,7 @@
     ".github/CODEOWNERS",
     ".github/workflows/auto-merge-on-approve.yml",
     ".github/workflows/auto-pr.yml",
+    ".github/workflows/ci.yml",
     ".github/workflows/conflict-watch.yml",
     ".repo-hygiene",
     ".agents/",

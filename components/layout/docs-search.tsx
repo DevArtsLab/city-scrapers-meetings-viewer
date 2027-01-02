@@ -19,7 +19,7 @@ export function DocsSearchProvider({ children }: { children: ReactNode }) {
     <NextProvider>
       <SearchProvider
         SearchDialog={DefaultSearchDialog}
-        options={{ api: "/api/search" }}
+        options={{ api: "/api/search", type: "static" }}
       >
         {children}
       </SearchProvider>

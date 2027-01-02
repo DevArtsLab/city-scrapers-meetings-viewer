@@ -2,10 +2,10 @@ name: docs-drift
 
 # Detects where docs platform pages and mirrored sources disagree with the
 # artifacts they describe. Findings are posted as a PR comment and written to
-# docs-platform/drift/findings.json (uploaded as an artifact for agents and
-# consumed by the /docs/conflicts dashboard). Findings with confidence
-# "certain" are blocking (BLOCKING_GATE_ENABLED in engine/evaluate.ts) and
-# fail this check - see the "Fail on blocking findings" step at the bottom.
+# docs-platform/drift/out/ (gitignored; uploaded as an artifact for agents).
+# Findings with confidence "certain" are blocking (BLOCKING_GATE_ENABLED in
+# engine/evaluate.ts) and fail this check - see the "Fail on blocking
+# findings" step at the bottom.
 
 on:
   pull_request:
@@ -49,18 +49,13 @@ jobs:
         run: node docs-platform/engine/check.ts --fail
         continue-on-error: true
 
-      - name: Verify committed findings are current
-        run: |
-          git diff --exit-code -I'generated_at' -- docs-platform/drift/findings.json docs-platform/drift/report.md \
-            || (echo "findings.json/report.md are stale - run 'pnpm run docs:drift' and commit the result" && exit 1)
-
       - name: Upload findings artifact
         uses: actions/upload-artifact@v4
         with:
           name: drift-findings
           path: |
-            docs-platform/drift/findings.json
-            docs-platform/drift/report.md
+            docs-platform/drift/out/findings.json
+            docs-platform/drift/out/report.md
           if-no-files-found: ignore
 
       - name: Comment on PR
@@ -71,7 +66,10 @@ jobs:
             const fs = require("fs");
             let body;
             try {
-              body = fs.readFileSync("docs-platform/drift/report.md", "utf8");
+              body = fs.readFileSync(
+                "docs-platform/drift/out/report.md",
+                "utf8"
+              );
             } catch {
               body = "Drift check ran but produced no report.";
             }

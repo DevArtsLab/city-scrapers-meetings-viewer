@@ -1,0 +1,21 @@
+---
+title: Internal
+description: Access-restricted surfaces - drift findings, platform telemetry, and dev-process tooling. Not part of the public docs.
+---
+
+<RepoScope repo="meetings-viewer" />
+
+# Internal
+
+Pages under `/docs/internal` are dev-process surfaces, not published
+documentation. In deployed environments they sit behind Cloudflare Access:
+unauthenticated requests meet the login wall, authenticated members see the
+full content. Locally they render normally.
+
+- [Conflicts](/docs/internal/conflicts) - the standing drift report: who owns
+  each open finding, its confidence, and what to do about it.
+- [Analytics](/docs/internal/analytics) - fleet health and docs-platform
+  performance telemetry.
+
+Nothing here is linked from the public navigation; these routes are reached
+by direct URL or by the sign-in flow in the header.

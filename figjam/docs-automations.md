@@ -30,9 +30,9 @@ flowchart LR
     claims{{"drift/claims.ts - master source plus restatements per subject"}}
     extract[["engine/extract.ts - pull each side's asserted value"]]
     evaluate[["engine/evaluate.ts - compare, tag certain / likely / prompt"]]
-    fresh["mirror freshness - synced_at + ttl_days"]
+    fresh["mirror provenance - synced_at + revision"]
     mutes[("drift/mutes.json - suppress by fingerprint")]
-    driftOut[("drift/findings.json + drift/report.md grouped by owner")]
+    driftOut[("drift/out/findings.json + drift/out/report.md grouped by owner")]
     gate{"--fail and a blocking finding?"}
     driftFail["exit 1"]
     corpus["docs:drift:test - check.test.ts fixture corpus, recall and precision must be 1.0"]
@@ -80,7 +80,7 @@ flowchart LR
   end
 
   syncBump -.->|"fresh mirrors - re-run docs:drift"| extract
-  syncBump -.->|"ttl reset"| fresh
+  syncBump -.->|"synced_at bumped"| fresh
   rendered -.->|"page asserts generated output - schema-page-generated claim"| claims
   driftFail ==>|"fails PR check"| ciDrift
   staleFail ==>|"fails PR check"| ciBuild

@@ -1,0 +1,71 @@
+name: docs-sync-check
+
+# Weekly read-only diff of fetchable upstream mirrors against the local
+# copies under docs-platform/sources/. A mirror changes only via an explicit
+# `pnpm docs:sync`; this workflow reminds reviewers when upstream moved.
+# No TTL, no expiry: the diff itself is the signal. Drift rolls up into a
+# single issue, same convention as docs-links-external.yml's lychee rollup.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Diff upstream mirrors
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON docs-platform/engine/sync-sources.ts --check
+
+      - name: Publish rollup issue on drift
+        if: hashFiles('docs-platform/drift/out/mirror-drift.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const report = fs.readFileSync(
+              "docs-platform/drift/out/mirror-drift.md",
+              "utf8"
+            );
+            const title = "docs: upstream mirror drift rollup";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "documentation",
+              per_page: 100,
+            });
+            const body = [
+              "<!-- mirror-drift-rollup -->",
+              `Latest run: ${context.payload.schedule ?? "manual"} - ${new Date().toISOString().slice(0, 10)}`,
+              "",
+              report,
+            ].join("\n");
+            const existing = issues.find((i) => i.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                labels: ["documentation"],
+                body,
+              });
+            }

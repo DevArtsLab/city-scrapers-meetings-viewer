@@ -57,7 +57,7 @@ GitHub:
 - [Architecture](content/docs/viewer/architecture.mdx) - the two modes, data layer, invariants
 - [Schema reference](content/docs/qa/schema.mdx) - the twelve meeting-record fields
 - [Contributing](content/docs/contributing/index.mdx) - editing docs and code, project structure, docs commands
-- [Conflict report](content/docs/conflicts.mdx) - where docs and sources disagree
+- [Conflict report](content/docs/internal/conflicts.mdx) - where docs and sources disagree
 
 Production mode is planned, not built - the design and its open questions
 live in the [architecture doc](content/docs/viewer/architecture.mdx).

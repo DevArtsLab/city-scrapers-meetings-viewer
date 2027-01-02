@@ -1,8 +1,7 @@
 # generated artifacts - regeneration owns the format, not prettier
 pnpm-lock.yaml
 docs-platform/generated/
-docs-platform/drift/findings.json
-docs-platform/drift/report.md
+docs-platform/drift/out/
 # mirrored sources - byte-faithful, never reformatted
 docs-platform/sources/
 # fumadocs generated

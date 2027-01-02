@@ -15,6 +15,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { usePathname } from "next/navigation";
 import { LogoMark } from "./logo-mark";
+import { AccessNavButtons, AccessNavListItems } from "./access-nav";
 import { FullSearchTrigger } from "fumadocs-ui/layouts/shared/slots/search-trigger";
 import { siteConfig } from "@/lib/site-config";
 import { PAGE_PADDING, NAV_DRAWER_WIDTH } from "@/lib/ui-constants";
@@ -111,6 +112,7 @@ export function SiteHeader() {
             </ListItemButton>
           );
         })}
+        <AccessNavListItems />
       </List>
 
       <Divider sx={{ my: 1.5 }} />
@@ -212,6 +214,7 @@ export function SiteHeader() {
                 {item.label}
               </Button>
             ))}
+            <AccessNavButtons />
           </Box>
 
           {/* Mobile hamburger */}

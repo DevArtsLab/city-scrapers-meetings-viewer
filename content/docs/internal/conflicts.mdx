@@ -8,9 +8,11 @@ description: The standing view of every open drift finding - who owns it, how co
 # Conflicts
 
 This page is the standing view of the drift report - the same records that
-appear as PR comments and in `docs-platform/drift/findings.json`, rendered
-for reading. It is generated at build time from the committed findings file;
-run `pnpm run docs:drift` to refresh it.
+appear as PR comments and in `docs-platform/drift/out/findings.json`,
+rendered for reading. Findings are a runtime record, not committed content:
+`pnpm run docs:drift` writes them to the gitignored `drift/out/` directory,
+and CI regenerates them on every pull request. In a checkout that has not
+run the check, this page shows the empty state rather than stale data.
 
 ## The contract
 
@@ -26,7 +28,7 @@ A human routes the correction upstream; a manager merges once it is settled.
   is promoted.
 - **likely** - two prose sources disagree, or a cited symbol is gone.
   Comments on the PR and requests the owner's review; a human decides.
-- **prompt** - an external source is stale or unreachable. Dashboard row and
+- **prompt** - a source is unreadable or unreachable. Dashboard row and
   digest only; never touches a PR.
 
 ## Open findings
@@ -58,6 +60,6 @@ _differently_ resurfaces.
 ## The full report
 
 The same findings rendered as Markdown live at
-`docs-platform/drift/report.md`; the agent-readable record is
-`docs-platform/drift/findings.json`. Overlap maps - which subjects are
+`docs-platform/drift/out/report.md`; the agent-readable record is
+`docs-platform/drift/out/findings.json`. Overlap maps - which subjects are
 restated in which documents - are in the report's footer.

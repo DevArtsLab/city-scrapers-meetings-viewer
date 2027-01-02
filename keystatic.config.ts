@@ -81,7 +81,7 @@ const components: Record<string, ContentComponent> = {
   ),
   ConflictPanel: live(
     "Conflict panel",
-    "Drift findings from docs-platform/drift/findings.json."
+    "Drift findings from docs-platform/drift/out/findings.json."
   ),
   StatusChip: block({
     label: "Status chip",

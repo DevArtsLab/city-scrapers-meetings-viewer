@@ -4,25 +4,21 @@
  *   node docs-platform/engine/check.ts           report mode (always exits 0)
  *   node docs-platform/engine/check.ts --fail    exits 1 if any blocking finding
  *
- * Outputs: console table, docs-platform/drift/findings.json (agent-readable),
- * docs-platform/drift/report.md (PR-comment-ready, grouped by owner).
+ * Outputs: console table, docs-platform/drift/out/findings.json
+ * (agent-readable), docs-platform/drift/out/report.md (PR-comment-ready,
+ * grouped by owner). The out/ directory is gitignored: findings are a
+ * developer- and CI-facing record, never published content.
  */
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { claims } from "../drift/claims.ts";
-import {
-  applyMutes,
-  checkMirrorFreshness,
-  evaluateClaims,
-  ROOT,
-} from "./evaluate.ts";
+import { applyMutes, evaluateClaims, mirrorStatus, ROOT } from "./evaluate.ts";
 import type { Finding } from "./types.ts";
 
 const FAIL = process.argv.includes("--fail");
 
 const { findings, overlap } = evaluateClaims(claims);
-findings.push(...checkMirrorFreshness());
 const muted = applyMutes(findings);
 const active = findings.filter((f) => !f.muted);
 const mutedFindings = findings.filter((f) => f.muted);
@@ -79,11 +75,13 @@ for (const o of overlap) {
 }
 console.log();
 
-const outDir = resolve(ROOT, "docs-platform", "drift");
+const mirrors = mirrorStatus();
+const outDir = resolve(ROOT, "docs-platform", "drift", "out");
+mkdirSync(outDir, { recursive: true });
 writeFileSync(
   resolve(outDir, "findings.json"),
   JSON.stringify(
-    { generated_at: new Date().toISOString(), findings, overlap },
+    { generated_at: new Date().toISOString(), findings, overlap, mirrors },
     null,
     2
   )
@@ -95,7 +93,7 @@ for (const f of active) {
 }
 let md = `# Docs drift report\n\n${active.length} finding(s) across ${claims.length} claims`;
 if (mutedFindings.length) md += ` (${mutedFindings.length} muted)`;
-md += `.\n\nStanding view: [/docs/conflicts](/docs/conflicts). Machine-readable: [docs-platform/drift/findings.json](findings.json).\n\n`;
+md += `.\n\nStanding view: [/docs/internal/conflicts](/docs/internal/conflicts). Machine-readable: [docs-platform/drift/out/findings.json](findings.json).\n\n`;
 for (const [owner, fs] of byOwner) {
   md += `## ${owner}\n\n`;
   for (const f of fs) {
@@ -120,9 +118,15 @@ if (mutedFindings.length) {
   md += "\n";
 }
 md += `---\nTo accept a finding as known-correct, add its fingerprint to \`docs-platform/drift/mutes.json\` with a reason. Mutes expire automatically when the disagreeing values change.\n`;
+if (mirrors.length) {
+  md += `\n## Mirrored sources\n\n| snapshot | last verified | upstream revision |\n| --- | --- | --- |\n`;
+  for (const m of mirrors) {
+    md += `| \`${m.ref}\` | ${m.synced_at} | ${m.revision ?? "not fetchable"} |\n`;
+  }
+}
 writeFileSync(resolve(outDir, "report.md"), md);
 console.log(
-  `wrote docs-platform/drift/findings.json and docs-platform/drift/report.md`
+  `wrote docs-platform/drift/out/findings.json and docs-platform/drift/out/report.md`
 );
 
 if (FAIL && active.some((f) => f.blocking)) process.exit(1);
