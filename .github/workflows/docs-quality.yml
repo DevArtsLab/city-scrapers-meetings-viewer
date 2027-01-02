@@ -5,7 +5,7 @@ name: docs-quality
 # performance and SEO as a warning only, on the median of three runs - shared
 # CI runners are too noisy to gate on. On pushes to main, the median
 # performance score is appended to docs-platform/lighthouse/history.json and
-# rendered by /docs/analytics.
+# rendered by /docs/internal/analytics.
 
 on:
   pull_request:
@@ -62,7 +62,7 @@ jobs:
             exit 1
           fi
           status=0
-          for route in / /docs /docs/scrapers /docs/qa/schema /docs/conflicts /docs/analytics /scrapers; do
+          for route in / /docs /docs/scrapers /docs/qa/schema /docs/internal/conflicts /docs/internal/analytics /scrapers; do
             report="axe$(echo "$route" | tr '/' '_').json"
             if ! pnpm dlx @axe-core/cli@4.13.0 --chromedriver-path "$chromedriver_path" --save "$report" "http://localhost:3000${route}"; then
               status=1

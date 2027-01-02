@@ -38,13 +38,21 @@ export function useAccessState(): AccessState {
     fetch("/cdn-cgi/access/get-identity", { credentials: "include" })
       .then((res) => {
         if (cancelled) return;
-        if (res.ok) setState("authenticated");
-        else if (res.status === 401 || res.status === 403)
+        const isJson =
+          res.headers.get("content-type")?.includes("application/json") ??
+          false;
+        if (res.ok && isJson && !res.redirected) setState("authenticated");
+        else if (
+          res.redirected ||
+          res.ok ||
+          res.status === 401 ||
+          res.status === 403
+        )
           setState("anonymous");
         else setState("no-access");
       })
       .catch(() => {
-        if (!cancelled) setState("no-access");
+        if (!cancelled) setState("anonymous");
       });
     return () => {
       cancelled = true;

@@ -32,7 +32,7 @@ flowchart LR
     evaluate[["engine/evaluate.ts - compare, tag certain / likely / prompt"]]
     fresh["mirror freshness - synced_at + ttl_days"]
     mutes[("drift/mutes.json - suppress by fingerprint")]
-    driftOut[("drift/findings.json + drift/report.md grouped by owner")]
+    driftOut[("drift/out/findings.json + drift/out/report.md grouped by owner")]
     gate{"--fail and a blocking finding?"}
     driftFail["exit 1"]
     corpus["docs:drift:test - check.test.ts fixture corpus, recall and precision must be 1.0"]

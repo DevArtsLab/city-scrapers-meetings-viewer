@@ -59,7 +59,13 @@ function loadReport(): {
   try {
     const p = resolve(process.cwd(), "docs-platform/drift/out/findings.json");
     if (!existsSync(p)) return { generated_at: null, findings: [] };
-    return JSON.parse(readFileSync(p, "utf8"));
+    const data = JSON.parse(readFileSync(p, "utf8"));
+    if (!Array.isArray(data?.findings))
+      return { generated_at: null, findings: [] };
+    return {
+      generated_at: data.generated_at ?? null,
+      findings: data.findings,
+    };
   } catch {
     return { generated_at: null, findings: [] };
   }

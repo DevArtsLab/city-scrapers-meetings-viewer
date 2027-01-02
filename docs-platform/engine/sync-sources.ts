@@ -17,7 +17,7 @@
  * afterwards so findings reflect the new snapshots.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
@@ -106,15 +106,20 @@ async function checkDrift(
       unfetchable += 1;
     }
   }
+  const reportPath = resolve(ROOT, "docs-platform/drift/out/mirror-drift.md");
   console.log(
     `check: ${changed} changed, ${unfetchable} unfetchable, ` +
       `${sources.length - unfetchable - changed} current`
   );
   if (changed > 0) {
     console.log(md);
+    mkdirSync(resolve(reportPath, ".."), { recursive: true });
+    writeFileSync(reportPath, md);
     if (process.env.GITHUB_STEP_SUMMARY) {
       writeFileSync(process.env.GITHUB_STEP_SUMMARY, md, { flag: "a" });
     }
+  } else {
+    rmSync(reportPath, { force: true });
   }
 }
 

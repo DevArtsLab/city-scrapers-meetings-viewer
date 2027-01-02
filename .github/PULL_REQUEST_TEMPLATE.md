@@ -13,7 +13,7 @@ Issue #:
 <!-- Does this change any behavior, vocabulary, or workflow the docs describe?
      If yes: update the matching page under content/docs/, or open a docs task.
      If the change disagrees with an existing doc, the drift check will flag it -
-     see /docs/conflicts for the standing view. -->
+     see /docs/internal/conflicts for the standing view. -->
 
 - [ ] Docs updated (or not needed)
 - [ ] `pnpm run docs:drift` run locally; new findings resolved or muted with a reason in `docs-platform/drift/mutes.json`
