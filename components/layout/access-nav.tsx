@@ -90,7 +90,7 @@ export function AccessNavButtons() {
           href={item.href}
           size="small"
           color="inherit"
-          variant={pathname.startsWith(item.href) ? "outlined" : "text"}
+          variant={pathname === item.href ? "outlined" : "text"}
           sx={{ textTransform: "none", px: 1.25 }}
         >
           {item.label}

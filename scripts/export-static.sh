@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Static export for the workerd-hosted deploy. Output: out/.
 # - app/(keystatic): API routes cannot be exported - stashed for the build.
+# - proxy.ts: Proxy is unsupported under output: export - stashed for the
+#   build; the .md rewrite is served by the workerd layer instead.
 # - app/(viewer)/scrapers/[spider]: stashed only when data/scrapers holds no
 #   output; scraper JSON is dev-only until Production mode ships.
 set -euo pipefail
@@ -17,6 +19,7 @@ restore() {
 trap restore EXIT
 
 move "app/(keystatic)"
+move "proxy.ts"
 ls data/scrapers/*.json >/dev/null 2>&1 || move "app/(viewer)/scrapers/[spider]"
 
 NEXT_STATIC_EXPORT=1 pnpm build

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { source } from "@/lib/docs-source";
+import { getPublicPages } from "@/lib/docs-source";
 import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-static";
@@ -10,7 +10,7 @@ export const dynamic = "force-static";
  * an editing surface, not content, and robots.ts disallows it.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const docs = source.getPages().map((page) => ({
+  const docs = getPublicPages().map((page) => ({
     url: `${siteConfig.url}${page.url}`,
     lastModified: page.data.lastModified,
   }));

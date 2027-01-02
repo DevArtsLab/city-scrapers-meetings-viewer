@@ -1,4 +1,4 @@
-import { source } from "@/lib/docs-source";
+import { getPublicPages } from "@/lib/docs-source";
 
 /**
  * llms-full.txt: every docs page's full processed Markdown, concatenated.
@@ -8,7 +8,7 @@ import { source } from "@/lib/docs-source";
  */
 export async function GET() {
   const parts = await Promise.all(
-    source.getPages().map(async (page) => {
+    getPublicPages().map(async (page) => {
       const body = await page.data.getText("processed");
       return `# ${page.data.title}\n\nURL: ${page.url}\n\n${body}`;
     })

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { source } from "@/lib/docs-source";
+import { getPublicPages, isInternalPage, source } from "@/lib/docs-source";
 
 /**
  * Raw-Markdown companion route for docs pages. proxy.ts rewrites
@@ -15,7 +15,7 @@ export async function GET(
   // files like agents.md never collide with the agents/ directory.
   const last = slug?.length ? slug[slug.length - 1].replace(/\.md$/, "") : "";
   const page = source.getPage([...(slug ?? []).slice(0, -1), last]);
-  if (!page) notFound();
+  if (!page || isInternalPage(page)) notFound();
   const body = await page.data.getText("processed");
   return new Response(`# ${page.data.title}\n\n${body}`, {
     headers: { "content-type": "text/markdown; charset=utf-8" },
@@ -23,11 +23,13 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return source
-    .getPages()
+  return getPublicPages()
     .filter((page) => page.slugs.length > 0)
     .map((page) => ({
-      slug: [...page.slugs.slice(0, -1), `${page.slugs[page.slugs.length - 1]}.md`],
+      slug: [
+        ...page.slugs.slice(0, -1),
+        `${page.slugs[page.slugs.length - 1]}.md`,
+      ],
     }));
 }
 

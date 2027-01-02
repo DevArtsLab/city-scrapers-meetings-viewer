@@ -1,4 +1,4 @@
-import { source } from "@/lib/docs-source";
+import { getPublicPages } from "@/lib/docs-source";
 import { createSearchAPI } from "fumadocs-core/search/server";
 
 // Static index export: GET serves the full orama database so search works
@@ -7,7 +7,7 @@ export const revalidate = false;
 
 export const { staticGET: GET } = createSearchAPI("advanced", {
   language: "english",
-  indexes: source.getPages().map((page) => ({
+  indexes: getPublicPages().map((page) => ({
     title: page.data.title,
     description: page.data.description,
     url: page.url,
