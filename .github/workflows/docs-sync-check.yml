@@ -43,6 +43,8 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: "open",
+              labels: "documentation",
+              per_page: 100,
             });
             const body = [
               "<!-- mirror-drift-rollup -->",
