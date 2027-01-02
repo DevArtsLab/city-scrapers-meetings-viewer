@@ -46,7 +46,7 @@ Each newsroom/lab in our network is fueled largely by citizen journalism, which 
 
 ### **Why we scrape**
 
-The Documenters.org platform is powered by public meeting information that the Documenters Network has been **scraping** from public agency websites since 2018\. We call this effort the [city scrapers project](https://cityscrapers.org/).
+The Documenters.org platform is powered by public meeting information that the Documenters Network has been **scraping** from public agency websites since 2018\. We call this effort the [city scrapers project](https://city-scrapers.org/).
 
 When a newsroom/lab joins our network, they provide us a list of local government agencies in their community (eg. city government, county government, local boards) and we build scrapers to extract meeting information from those websites. The information tends to be pretty basic: time and date of the meeting, location, and agenda information and meeting minutes if available.
 
@@ -65,7 +65,7 @@ After each scraper is triggered, the scraper exports a JSON file with that publi
 
 A typical city-scraper project is built from [a template](https://github.com/City-Bureau/city-scrapers-template) that was developed by the Documenters Network. Each project typically was written for python 3.6 to 3.11 and dependencies are managed using [pipenv](https://pipenv.pypa.io/en/latest/).
 
-Each project is implemented using the [Scrapy](https://scrapy.org/) framework, a popular framework for writing python-based web scrapers because of its ability to execute scrapes in parallel. Scrapy makes heavy use of [Twisted](https://twisted.org/) under the hood. A typical scrapy project is structured like this. We generally follow the same pattern in our repos:  
+Each project is implemented using the [Scrapy](https://www.scrapy.org/) framework, a popular framework for writing python-based web scrapers because of its ability to execute scrapes in parallel. Scrapy makes heavy use of [Twisted](https://twisted.org/) under the hood. A typical scrapy project is structured like this. We generally follow the same pattern in our repos:  
 ![][image2]
 
 In a nutshell, each of our repos contain:
@@ -150,9 +150,9 @@ List of dictionaries with title and href for relevant links (eg. agenda, minutes
 **source (string)**:  
 URL for the page the meeting was scraped from (eg. "www.localgovtsite.gov/meeting/2024-01-01-regular-meeting.html"
 
-You can read more about our schema [here](https://cityscrapers.org/docs/development/#event-schema) in our docs.
+You can read more about our schema [here](https://city-scrapers.org/docs/development/) in our docs.
 
-The best way to understand our scrapers, of course, is to write one. Although dated, our [documentation](https://cityscrapers.org/) should still provide an accurate guide on how to [create a new spider](https://cityscrapers.org/docs/development/) in a city-scraper project and how to trigger it.
+The best way to understand our scrapers, of course, is to write one. Although dated, our [documentation](https://city-scrapers.org/) should still provide an accurate guide on how to [create a new spider](https://city-scrapers.org/docs/development/) in a city-scraper project and how to trigger it.
 
 ### **Expectations and tips**
 
@@ -205,7 +205,7 @@ Agencies that use REST APIs to populate meeting info on their page, allowing for
 Example spiders: [Chicago City Council](https://github.com/City-Bureau/city-scrapers/blob/3066a5f227e78fb08aa028a855e355c2f5c460c8/city_scrapers/spiders/chi_citycouncil.py), [Philadelphia Board of Education](https://github.com/City-Bureau/city-scrapers-philly/blob/d2aa1e9f222c375c041135cc7f4676cb777fd79d/city_scrapers/spiders/phipa_boe.py)
 
 **iCalendar**  
-Similar to API-driven, some agencies provide links or endpoints to calendar feeds that follow the [RFC 5545 spec](https://www.ietf.org/rfc/rfc5545.txt). This data is generally nicely structured and typically easy to parse.  
+Similar to API-driven, some agencies provide links or endpoints to calendar feeds that follow the [RFC 5545 spec](https://www.rfc-editor.org/rfc/rfc5545.txt). This data is generally nicely structured and typically easy to parse.  
 Example spiders: [Wichita Independent Neighborhoods](https://github.com/City-Bureau/city-scrapers-wichita/pull/12), [Detroit Detroit Public Schools Community District](https://github.com/City-Bureau/city-scrapers-det/blob/1491c90d64de1940ec74aeceafbb1bca0297734f/city_scrapers/spiders/det_board_of_education.py)
 
 **Dynamic Website**  
