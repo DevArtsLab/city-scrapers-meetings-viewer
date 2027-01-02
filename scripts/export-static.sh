@@ -21,7 +21,7 @@ restore() {
     # Recover files stranded by a crashed earlier run before removing the dir.
     find "$STASH" -type f -print0 | while IFS= read -r -d '' f; do
       p="${f#"$STASH"/}"
-      mkdir -p "$(dirname "$p")" && mv "$f" "$p"
+      mkdir -p "$(dirname "$p")" && mv -n "$f" "$p"
     done
     rm -rf "$STASH"
   fi
