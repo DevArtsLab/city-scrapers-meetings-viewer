@@ -1,7 +1,11 @@
 import { source } from "@/lib/docs-source";
 import { createSearchAPI } from "fumadocs-core/search/server";
 
-export const { GET } = createSearchAPI("advanced", {
+// Static index export: GET serves the full orama database so search works
+// without a server; clients use the static search dialog.
+export const revalidate = false;
+
+export const { staticGET: GET } = createSearchAPI("advanced", {
   language: "english",
   indexes: source.getPages().map((page) => ({
     title: page.data.title,

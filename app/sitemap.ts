@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { source } from "@/lib/docs-source";
 import { siteConfig } from "@/lib/site-config";
 
+export const dynamic = "force-static";
+
 /**
  * sitemap.xml - every crawlable surface: the landing page, the viewer, and
  * every docs page. Keystatic (/keystatic) is intentionally excluded - it is

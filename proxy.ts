@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.startsWith("/docs/") && pathname.endsWith(".md")) {
     const slug = pathname.slice("/docs/".length, -".md".length);
-    return NextResponse.rewrite(new URL(`/api/docs-md/${slug}`, request.url));
+    return NextResponse.rewrite(new URL(`/api/docs-md/${slug}.md`, request.url));
   }
   return NextResponse.next();
 }

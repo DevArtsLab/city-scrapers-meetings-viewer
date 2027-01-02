@@ -11,7 +11,10 @@ export async function GET(
   { params }: { params: Promise<{ slug?: string[] }> }
 ) {
   const { slug } = await params;
-  const page = source.getPage(slug);
+  // Path segments carry a .md suffix (see generateStaticParams) so exported
+  // files like agents.md never collide with the agents/ directory.
+  const last = slug?.length ? slug[slug.length - 1].replace(/\.md$/, "") : "";
+  const page = source.getPage([...(slug ?? []).slice(0, -1), last]);
   if (!page) notFound();
   const body = await page.data.getText("processed");
   return new Response(`# ${page.data.title}\n\n${body}`, {
@@ -20,7 +23,12 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({ slug: page.slugs }));
+  return source
+    .getPages()
+    .filter((page) => page.slugs.length > 0)
+    .map((page) => ({
+      slug: [...page.slugs.slice(0, -1), `${page.slugs[page.slugs.length - 1]}.md`],
+    }));
 }
 
 export const dynamic = "force-static";
