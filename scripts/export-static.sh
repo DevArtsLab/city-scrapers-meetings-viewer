@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Static export for the workerd-hosted deploy. Output: out/.
+# Static export for the workerd-hosted deploy. Output: out/ (prod), or
+# ./scripts/export-static.sh out-dev for the :8788 dev socket.
 # - app/(keystatic): API routes cannot be exported - stashed for the build.
 # - proxy.ts: Proxy is unsupported under output: export - stashed for the
 #   build; the .md rewrite is served by the workerd layer instead.
@@ -23,3 +24,6 @@ move "proxy.ts"
 ls data/scrapers/*.json >/dev/null 2>&1 || move "app/(viewer)/scrapers/[spider]"
 
 NEXT_STATIC_EXPORT=1 pnpm build
+
+OUT_DIR="${1:-out}"
+if [ "$OUT_DIR" != "out" ]; then rm -rf "$OUT_DIR" && mv out "$OUT_DIR"; fi

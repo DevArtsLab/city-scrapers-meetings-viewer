@@ -4,6 +4,7 @@ node_modules/
 # build output
 .next/
 out/
+out-dev/
 
 # generated
 next-env.d.ts
