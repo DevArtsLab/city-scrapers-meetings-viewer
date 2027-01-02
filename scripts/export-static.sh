@@ -10,7 +10,20 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 OUT_DIR="${1:-out}"
-if [ "$OUT_DIR" = "out" ] && [ "$(git branch --show-current)" != "main" ]; then
+while [[ "$OUT_DIR" == */ || "$OUT_DIR" == ./* ]]; do
+  OUT_DIR="${OUT_DIR%/}"
+  OUT_DIR="${OUT_DIR#./}"
+done
+on_main() {
+  local branch; branch="$(git branch --show-current)"
+  [ "$branch" = "main" ] || {
+    [ -z "$branch" ] && {
+      git merge-base --is-ancestor HEAD refs/heads/main 2>/dev/null ||
+        git merge-base --is-ancestor HEAD refs/remotes/origin/main 2>/dev/null
+    }
+  }
+}
+if [ "$OUT_DIR" = "out" ] && ! on_main; then
   echo "refusing: out/ is the prod export and builds wipe it; run on main (or a main worktree), or use: $0 out-dev" >&2
   exit 1
 fi
@@ -40,5 +53,4 @@ ls data/scrapers/*.json >/dev/null 2>&1 || move "app/(viewer)/scrapers/[spider]"
 
 NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://viewer.devartslab.com}" NEXT_STATIC_EXPORT=1 pnpm build
 
-OUT_DIR="${1:-out}"
 if [ "$OUT_DIR" != "out" ]; then rm -rf "$OUT_DIR" && mv out "$OUT_DIR"; fi
