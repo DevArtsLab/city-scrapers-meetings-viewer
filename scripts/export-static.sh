@@ -11,11 +11,20 @@ cd "$(dirname "$0")/.."
 
 STASH=".export-stash"
 declare -a MOVED=()
-move() { mkdir -p "$STASH/$(dirname "$1")"; mv "$1" "$STASH/$1"; MOVED+=("$1"); }
+STASHED=0
+move() { mkdir -p "$STASH/$(dirname "$1")"; mv "$1" "$STASH/$1"; MOVED+=("$1"); STASHED=1; }
 
 restore() {
+  if [ "$STASHED" -eq 0 ]; then return 0; fi
   for p in "${MOVED[@]:-}"; do [ -n "$p" ] || continue; mv "$STASH/$p" "$p"; done
-  rm -rf "$STASH"
+  if [ -d "$STASH" ]; then
+    # Recover files stranded by a crashed earlier run before removing the dir.
+    find "$STASH" -type f -print0 | while IFS= read -r -d '' f; do
+      p="${f#"$STASH"/}"
+      mkdir -p "$(dirname "$p")" && mv "$f" "$p"
+    done
+    rm -rf "$STASH"
+  fi
 }
 trap restore EXIT
 
